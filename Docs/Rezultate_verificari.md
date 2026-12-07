@@ -22,7 +22,8 @@ Data: 2026-12-07. Toate rezultatele de mai jos provin din rulări reale (Unity 6
 | Pauză, oprire și resetare în timpul execuției | simularea nu avansează în pauză; resetarea reface robotul, energia, mecanismele și păstrează programul; a doua execuție simultană refuzată; editare blocată | PlayMode |
 | Tranziția între niveluri | panoul de prezentare apare; scena Game este reîncărcată (nu rămân corutine/obiecte) | PlayMode |
 | Meniul principal | pornește fără panouri suprapuse deschise | PlayMode |
-| Build WebGL | se generează (~49 MB); nu a fost încă rulat într-un browser | `BuildScript.BuildWebGL` |
+| Build WebGL – generare | se generează fără erori (~49 MB) | `BuildScript.BuildWebGL` |
+| Build WebGL – în browser (parțial) | în Chrome headless (randare software), servit local: motorul pornește, creează contextul WebGL 2.0 și încarcă datele, fără erori în consolă. Meniul și jocul în browser **nu** au fost văzute (captura a prins doar ecranul de încărcare) | `python3 -m http.server` + Chrome headless |
 | Build macOS | se generează (universal arm64 + x86_64, ~117 MB) și pornește | `BuildScript.BuildMac` + rulare |
 | Joc complet în build | cele 12 niveluri rezolvate în build (mod de captură automat), 0 evenimente de rezervă; capturi reale în `Docs/Screenshots` | `CaptureRunner` |
 
@@ -41,6 +42,7 @@ Capturile au fost făcute în fereastră 16:10 (ecran Retina) și, pentru meniu 
 | Click-uri și scurtături reale | testele apelează direct metodele, nu simulează mouse-ul | joacă nivelurile 1–3 cu mouse-ul, apoi încearcă tastele din „Cum se joacă” |
 | Rezoluția 1920×1080 | 1280×720 și 16:10 au fost verificate prin capturi; 1920×1080 nu | redimensionează fereastra / ecran complet și verifică că nu se suprapun elemente |
 | Salvarea după închiderea aplicației | testul verifică salvarea în aceeași sesiune | termină nivelul 1, închide aplicația, redeschide → „Continuă” trebuie să deschidă nivelul 2 |
+| Jocul WebGL într-un browser obișnuit | verificarea automată a ajuns doar la ecranul de încărcare | `python3 -m http.server 8000` în `Builds/WebGL`, deschide `http://localhost:8000`, joacă nivelul 1 |
 | Durata de joc ≥ 30 de minute | doar prin sesiuni cu jucători | `Protocol_testare.md` – **nemăsurată** |
 
 ## 4. Limitări cunoscute

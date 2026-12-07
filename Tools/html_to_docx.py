@@ -77,7 +77,7 @@ class Doc(HTMLParser):
         if self.toc_depth:
             self.toc_depth += 1; return
         if tag in ('h1', 'h2', 'h3'):
-            self.start_block(tag)
+            self.start_block('tochead' if 'toc-title' in cls else tag)
         elif tag == 'p':
             self.start_block('note' if 'note' in cls else 'p')
         elif tag in ('ul', 'ol'):
@@ -227,6 +227,8 @@ for b in p.blocks:
                     '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
                     '<w:r><w:t>Cuprinsul se actualizează automat la deschidere (sau: click dreapta → Actualizare câmp).</w:t></w:r>'
                     '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>')
+    elif kind == 'tochead':
+        body.append(para(runs_xml(b[1]), style='TOCHeading'))
     elif kind in ('h1', 'h2', 'h3'):
         style = {'h1': 'Heading1', 'h2': 'Heading2', 'h3': 'Heading3'}[kind]
         body.append(para(runs_xml(b[1]), style=style))
@@ -251,13 +253,16 @@ for b in p.blocks:
         else:
             ws = [int(width / ncol)] * ncol
         trs = []
-        for r in rows:
+        for ri, r in enumerate(rows):
+            last = ri == len(rows) - 1
             tcs = []
             for ci, (is_h, cr) in enumerate(r):
                 shade = '<w:shd w:val="clear" w:color="auto" w:fill="E6E6E6"/>' if is_h else ''
                 fmt_runs = [(t, f + (('b',) if is_h else ())) for t, f in cr]
-                tcs.append(f'<w:tc><w:tcPr><w:tcW w:w="{ws[ci]}" w:type="dxa"/>{shade}</w:tcPr>{para(runs_xml(fmt_runs), style="TableText")}</w:tc>')
-            trs.append('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + ''.join(tcs) + '</w:tr>')
+                # keepNext pe toate rândurile în afară de ultimul → tabelul nu se rupe între pagini
+                tcs.append(f'<w:tc><w:tcPr><w:tcW w:w="{ws[ci]}" w:type="dxa"/>{shade}</w:tcPr>{para(runs_xml(fmt_runs), style="TableText", keep_next=not last)}</w:tc>')
+            hdr = '<w:tblHeader/>' if ri == 0 and r and r[0][0] else ''
+            trs.append(f'<w:tr><w:trPr><w:cantSplit/>{hdr}</w:trPr>' + ''.join(tcs) + '</w:tr>')
         grid = ''.join(f'<w:gridCol w:w="{w}"/>' for w in ws)
         body.append('<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="9200" w:type="dxa"/>'
                     '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="777777"/><w:left w:val="single" w:sz="4" w:color="777777"/>'
@@ -275,7 +280,7 @@ for b in p.blocks:
         media.append((name, path))
         rid = f'rIdImg{img_id}'
         rels.append(f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/{name}"/>')
-        cx = int(15.5 * EMU_CM); cy = int(cx * h / w)
+        cx = int(12.5 * EMU_CM); cy = int(cx * h / w)
         drawing = (f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/>'
                    f'<wp:docPr id="{img_id}" name="Imagine {img_id}"/>'
                    '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
@@ -302,7 +307,7 @@ document = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document 
 styles = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
 <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="ro-RO"/></w:rPr></w:rPrDefault>
-<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:pPrDefault><w:pPr><w:widowControl/><w:spacing w:after="120" w:line="288" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
 <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
 <w:style w:type="paragraph" w:styleId="BodyText"><w:name w:val="Body Text"/><w:basedOn w:val="Normal"/><w:qFormat/></w:style>
 <w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="BodyText"/><w:qFormat/>
@@ -314,6 +319,8 @@ styles = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:style w:type="paragraph" w:styleId="Caption"><w:name w:val="caption"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="240"/></w:pPr><w:rPr><w:i/><w:sz w:val="21"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Note"><w:name w:val="Note"/><w:basedOn w:val="Normal"/><w:rPr><w:i/><w:sz w:val="21"/><w:color w:val="333333"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="TableText"><w:name w:val="Table Text"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:rPr><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="TOCHeading"><w:name w:val="TOC Heading"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/>
+ <w:pPr><w:keepNext/><w:pageBreakBefore/><w:spacing w:before="0" w:after="240"/></w:pPr><w:rPr><w:b/><w:sz w:val="34"/><w:szCs w:val="34"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="TOC1"><w:name w:val="toc 1"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="80"/></w:pPr><w:rPr><w:b/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="TOC2"><w:name w:val="toc 2"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="40"/><w:ind w:left="480"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Footer"><w:name w:val="footer"/><w:basedOn w:val="Normal"/></w:style>

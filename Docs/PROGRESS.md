@@ -31,6 +31,15 @@ Ultima actualizare: 2026-12-07. Specificația: `Docs/PROJECT_SPEC.md`. Instrucț
   (meniu, selectare nivel, prezentare, execuție cu Repetă, lasere, ecranul de final).
 - Generatorul rulat de două ori consecutiv: a doua rulare nu raportează nicio modificare manuală falsă.
 
+## Documentație și predare (actualizat)
+
+- Documentația de semestru: HTML (sursa) → DOCX (`Tools/html_to_docx.py`) → Word actualizează cuprinsul și salvează →
+  PDF exportat de Word (`bash Tools/export_docs.sh`). 17 pagini; verificat automat: 26/26 intrări de cuprins indică pagina
+  corectă, copertă fără număr, toate celelalte pagini numerotate, diacritice ș/ț corecte; inspectat vizual pagină cu pagină.
+- Capturile din documentație refăcute din buildul curent (nivelul 12 cu 3 nuclee).
+- WebGL: generat; în Chrome headless motorul pornește și creează contextul WebGL 2.0 fără erori; meniul/jocul în browser neverificate.
+- Arhiva surselor: listă explicită `Tools/predare_fisiere.txt`; exclude .git, CLAUDE.md, .claude, PROGRESS.md, PROJECT_SPEC.md etc.
+
 ## Necesită verificare manuală (studentă)
 
 - Sunetul și muzica (volume, potrivire) – nu pot fi ascultate automat.

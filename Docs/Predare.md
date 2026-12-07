@@ -7,12 +7,19 @@ Se creează cu `bash Tools/make_delivery.sh` (din folderul proiectului, după co
 
 | Fișier | Conținut |
 |---|---|
-| `CodeBot_Sursa_Unity6000.6.4f1.zip` | proiectul complet: `Assets`, `Packages`, `ProjectSettings`, `Docs`, `Tools`, `README.md` (fără `Library`, `Temp`, `Logs`, builduri) |
+| `CodeBot_Sursa_Unity6000.6.4f1.zip` | proiectul: `Assets` (cu fișierele `.meta`, codul, testele, scenele și asset-urile generate), `Packages`, `ProjectSettings`, `README.md`, documentația de predare din `Docs` și instrumentele din `Tools` – exact căile din `Tools/predare_fisiere.txt` |
 | `CodeBot_macOS.zip` | executabilul macOS `CodeBot.app` (universal: Apple Silicon + Intel) |
-| `CodeBot_WebGL.zip` | versiunea pentru browser (necesită un server web local, vezi mai jos) |
-| `CodeBot_Documentatie.pdf`, `CodeBot_Documentatie.docx` | documentația de semestru |
-| `SHA256SUMS.txt` | sumele de control ale arhivelor |
+| `CodeBot_WebGL.zip` | buildul pentru browser (generat; rularea completă în browser nu este încă verificată) |
+| `CodeBot_Documentatie.pdf`, `CodeBot_Documentatie.docx` | documentația de semestru (cuprinsul și numerele de pagină actualizate în Word) |
 | `CITESTE.txt` | pașii de pornire |
+| `CONTINUT_SURSA.txt` | lista tuturor fișierelor din arhiva surselor |
+| `SHA256SUMS.txt` | sumele de control ale fișierelor de mai sus |
+
+Arhiva surselor **nu** conține: `.git`, configurări locale ale asistenților de programare (`CLAUDE.md`, `.claude`),
+notițele interne de lucru (`Docs/PROGRESS.md`, `Docs/PROJECT_SPEC.md`), `Library`, `Temp`, `Logs`, `obj`, `UserSettings`,
+fișierele de proiect ale IDE-ului (`.csproj`, `.slnx`, `.vscode`), buildurile, tokenuri sau parole. Scriptul verifică
+automat aceste excluderi, integritatea arhivelor, prezența fișierelor `.meta` și sumele de control.
+Fișierele excluse rămân în proiectul de lucru; nu sunt șterse.
 
 ## Încărcarea în Drive (pași manuali)
 1. Creează în Drive un folder, de exemplu `CodeBot – Lupu Denisa Eleonora – 22C41B`.

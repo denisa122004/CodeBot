@@ -1,0 +1,33 @@
+# Lista explicită a fișierelor/folderelor incluse în arhiva surselor (CodeBot_Sursa_*.zip).
+# Se iau doar fișierele versionate în Git din commitul curent (fără Library, Temp, Logs, cache, builduri).
+# O linie = o cale (fișier sau folder). Liniile care încep cu # sunt comentarii.
+
+# Proiectul Unity (inclusiv toate fișierele .meta, scenele, asset-urile generate, codul și testele)
+Assets
+Packages
+ProjectSettings
+
+# Instrucțiuni de rulare
+README.md
+
+# Documentația de predare
+Docs/Documentatie_semestru
+Docs/Screenshots
+Docs/Ghid_tehnic.md
+Docs/Niveluri.md
+Docs/Solutii_niveluri.md
+Docs/Matrice_cerinte.md
+Docs/Rezultate_verificari.md
+Docs/Protocol_testare.md
+Docs/Ghid_sustinere.md
+Docs/Asseturi_si_licente.md
+Docs/Predare.md
+
+# Instrumentele necesare reproducerii (niveluri, verificare soluții, documentație, arhive)
+Tools/levels.json
+Tools/level_solver.py
+Tools/make_level_docs.py
+Tools/html_to_docx.py
+Tools/export_docs.sh
+Tools/make_delivery.sh
+Tools/predare_fisiere.txt

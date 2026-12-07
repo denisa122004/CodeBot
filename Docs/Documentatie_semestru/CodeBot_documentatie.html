@@ -54,7 +54,7 @@
 </div>
 
 <!-- ============ CUPRINS ============ -->
-<h1>Cuprins</h1>
+<h1 class="toc-title">Cuprins</h1>
 <ol class="toc">
   <li>1. Introducere și tipul jocului
     <ul><li>1.1 Ideea jocului</li><li>1.2 Genul și publicul</li><li>1.3 Obiectivele proiectului</li></ul></li>
@@ -115,17 +115,27 @@ spațiul de culoare Linear, umbre soft cu două cascade și anti-aliasing MSAA 4
 pentru ca proiectul să fie mai mic și să se deschidă mai repede.</p>
 
 <h2>2.3 Asset-urile proiectului</h2>
-<p>Nu am folosit asset-uri cumpărate sau descărcate. Toate modelele, texturile, materialele, animațiile, efectele de
-particule, sunetele și muzica sunt <b>create prin cod</b>, de scripturile din folderul <code>Assets/CodeBot/Editor/Generator</code>:</p>
+<p>Nu am cumpărat și nu am importat pachete de asset-uri din Asset Store. Modelele, texturile și sunetele jocului sunt
+<b>generate procedural</b>, prin scripturile de editor din folderul <code>Assets/CodeBot/Editor/Generator</code>:</p>
 <ul>
   <li><b>Modele 3D</b> – robotul, platformele, zidurile, consolele, porțile, podurile, laserele, copacii și decorul sunt
-      compuse din primitivele Unity și din câteva meshuri generate (con, cristal, inel, piatră), în stil low-poly;</li>
+      compuse din primitivele Unity și din câteva meshuri generate prin cod (con, cristal, inel, piatră), în stil low-poly;</li>
   <li><b>Texturi</b> – podelele celor trei zone, panourile, metalul, apa, iarba și iconițele interfeței sunt desenate
       procedural și salvate ca PNG;</li>
-  <li><b>Materiale</b> – materiale URP Lit, transparente și emisive, plus trei skybox-uri procedurale (câte unul pe zonă);</li>
+  <li><b>Materiale</b> – materiale create prin cod pe shaderele URP (Lit, Unlit, Particles) și trei skybox-uri pe shaderul
+      <code>Skybox/Procedural</code> din Unity;</li>
   <li><b>Sunete</b> – 20 de efecte sonore și o muzică de fundal, sintetizate din unde și zgomot și salvate ca WAV;</li>
-  <li><b>Font</b> – Liberation Sans (licență SIL Open Font License 1.1), inclus în resursele TextMeshPro, convertit într-un
-      font SDF care conține toate diacriticele românești.</li>
+  <li><b>Animații și efecte de particule</b> – clipurile robotului și sistemele de particule sunt create tot prin cod.</li>
+</ul>
+<p>Resursele externe folosite sunt următoarele:</p>
+<ul>
+  <li><b>Fontul Liberation Sans</b> provine din resursele <i>TMP Essential Resources</i> ale pachetului Unity uGUI/TextMeshPro
+      (<code>Assets/TextMesh Pro/Fonts/LiberationSans.ttf</code>). Pe baza lui am generat un font SDF care conține toate
+      diacriticele românești. Atribuire: Digitized data copyright © 2010 Google Corporation; Copyright © 2012 Red Hat, Inc.,
+      with Reserved Font Name Liberation. Fontul este distribuit sub <b>SIL Open Font License 1.1</b>, al cărei text este
+      inclus în proiect (<code>Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt</code>).</li>
+  <li><b>Pachetele Unity</b> (URP, Input System, uGUI/TextMeshPro, Test Framework) și shaderele lor, folosite conform
+      licențelor Unity.</li>
 </ul>
 <p>Lista completă a resurselor și licențelor se află în fișierul <code>Docs/Asseturi_si_licente.md</code>.</p>
 
@@ -231,6 +241,10 @@ ultimul nivel jucat și setările. Butonul „Continuă” din meniu deschide ni
 </ul>
 <p>Toate testele trec. Pe lângă teste, jocul a fost rulat în executabilul macOS într-un mod automat de captură, care a rezolvat
 toate nivelurile și a salvat capturile de ecran folosite în această documentație.</p>
+<p><b>Versiunea WebGL</b> – <i>generat:</i> buildul (aproximativ 49 MB) se creează fără erori; <i>verificat în browser:</i>
+servit local în Google Chrome (headless, randare software), motorul Unity pornește, creează contextul WebGL 2.0 și încarcă
+datele, fără erori în consolă; <i>neverificat încă:</i> meniul și jocul propriu-zis în browser (captura a surprins doar ecranul
+de încărcare). Durata de joc de minimum 30 de minute <b>nu a fost încă măsurată</b> (vezi <code>Docs/Protocol_testare.md</code>).</p>
 
 <!-- ============ 4 ============ -->
 <h1>4. Prezentarea aplicației</h1>
@@ -318,8 +332,11 @@ făcut ușoare modificările de aspect și de niveluri pe parcursul dezvoltării
 <p>Am învățat să lucrez cu componentele principale ale Unity: scene, prefaburi, materiale URP, lumini, Animator, sisteme de
 particule, fizică și trigger-e, interfața uGUI, Input System, ScriptableObjects și Unity Test Framework, precum și cu API-ul
 editorului pentru automatizare.</p>
+<p>Jocul este livrat ca executabil macOS, verificat prin rularea tuturor nivelurilor. Există și un build WebGL, generat fără
+erori, în care motorul pornește în Chrome; rularea completă a jocului în browser nu a fost însă verificată, așa că
+această verificare rămâne de făcut. De asemenea, durata de joc trebuie confirmată prin sesiuni de testare cu jucători.</p>
 <p>Ca direcții de dezvoltare, jocul ar putea primi un editor de niveluri în joc, comenzi condiționale (de tipul „dacă e liber
-în față”), un sistem de stele în funcție de numărul de blocuri și o versiune pentru browser.</p>
+în față”) și un sistem de stele în funcție de numărul de blocuri folosite.</p>
 
 <!-- ============ 6 ============ -->
 <h1>6. Bibliografie / webografie</h1>
