@@ -1,0 +1,57 @@
+# ===== Unity: folderele generate (se regenerează automat) =====
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# ===== Build-uri generate =====
+/[Bb]uild/
+/[Bb]uilds/
+/[Bb]uild-*/
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Crash reports / profiler
+sysinfo.txt
+crashlytics-build.properties
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Asset meta data — păstrăm .meta, ignorăm doar cache-ul Asset Store
+/[Aa]ssets/AssetStoreTools*
+
+# Fișiere generate de Unity pentru Burst / addressables
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# ===== IDE (Rider / Visual Studio / VS Code) =====
+.vs/
+.vscode/
+.idea/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+ExportedObj/
+
+# ===== macOS =====
+.DS_Store
+._*
