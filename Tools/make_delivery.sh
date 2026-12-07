@@ -64,8 +64,10 @@ if grep -qE "$FORBIDDEN" "$OUT/CONTINUT_SURSA.txt"; then
 fi
 echo "OK  fără fișiere excluse ($(wc -l < "$OUT/CONTINUT_SURSA.txt" | xargs) intrări)"
 TMP=$(mktemp -d); unzip -q "$SRC_ZIP" -d "$TMP"
-if grep -rIlE "ghp_[A-Za-z0-9]{20}|github_pat_|gho_[A-Za-z0-9]{20}|BEGIN [A-Z ]*PRIVATE KEY|/Users/" "$TMP" >/dev/null; then
-  echo "EROARE: posibil secret sau cale personală în arhivă" >&2; grep -rIlE "ghp_|github_pat_|gho_|PRIVATE KEY|/Users/" "$TMP" >&2; rm -rf "$TMP"; exit 1
+# scriptul acesta conține chiar șabloanele de căutare, deci este exclus din scanare
+HITS=$(grep -rIlE "ghp_[A-Za-z0-9]{20}|github_pat_|gho_[A-Za-z0-9]{20}|BEGIN [A-Z ]*PRIVATE KEY|/Users/" "$TMP" | grep -v "/Tools/make_delivery.sh$" || true)
+if [ -n "$HITS" ]; then
+  echo "EROARE: posibil secret sau cale personală în arhivă:" >&2; echo "$HITS" >&2; rm -rf "$TMP"; exit 1
 fi
 MISSING_META=$(cd "$TMP/CodeBot" && find Assets -mindepth 1 ! -name '*.meta' | while read -r f; do [ -e "$f.meta" ] || echo "$f"; done | head -5)
 rm -rf "$TMP"
