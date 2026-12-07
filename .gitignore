@@ -63,3 +63,9 @@ ExportedObj/
 # ===== Artefacte de build / test runner =====
 /Data/
 /[Aa]ssets/[Rr]esources/PerformanceTestRun*
+
+# ===== Fișiere interne de lucru (păstrate local, neversionate) =====
+/CLAUDE.md
+/.claude/
+/Docs/PROGRESS.md
+/Docs/PROJECT_SPEC.md
