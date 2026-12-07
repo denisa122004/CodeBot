@@ -39,7 +39,9 @@ Ultima actualizare: 2026-12-07. Specificația: `Docs/PROJECT_SPEC.md`. Instrucț
 
 ## Pașii următori
 
-1. Rulare `bash Tools/make_delivery.sh` după ultimul commit → `Predare/` (arhive + SHA256), apoi încărcare manuală în Drive (`Docs/Predare.md`).
+1. ✅ `Predare/` creat cu `bash Tools/make_delivery.sh` (sursa 15 MB, macOS 46 MB, WebGL 17 MB, PDF, DOCX, SHA256 verificate;
+   aplicația extrasă din arhivă pornește). De refăcut după orice commit nou. Încărcarea în Drive o face studenta (`Docs/Predare.md`).
+   Build WebGL: generat, dar NEverificat într-un browser real (Chrome headless nu a rulat jocul).
 2. Verificări manuale ale studentei (sunet, mouse/tastatură, 16:9, DOCX în Word, salvare după repornire).
 3. Sesiuni de testare cu jucători (`Docs/Protocol_testare.md`) și ajustarea nivelurilor după rezultate.
 
