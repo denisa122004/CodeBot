@@ -55,3 +55,11 @@ ExportedObj/
 # ===== macOS =====
 .DS_Store
 ._*
+
+# ===== Arhive pentru predare (Drive) =====
+/[Pp]redare/
+*.zip
+
+# ===== Artefacte de build / test runner =====
+/Data/
+/[Aa]ssets/[Rr]esources/PerformanceTestRun*

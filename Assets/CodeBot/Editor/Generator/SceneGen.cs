@@ -282,7 +282,7 @@ namespace CodeBot.EditorTools
             var play = MenuButton("Play", "Joacă", TextureGen.LoadSprite("icon_play"), new Color(0.12f, 0.55f, 0.9f), out var playLabel);
             var levels = MenuButton("Levels", "Selectare nivel", TextureGen.LoadSprite("icon_star"), U.ButtonColor, out _);
             var howTo = MenuButton("HowTo", "Cum se joacă", TextureGen.LoadSprite("icon_help"), U.ButtonColor, out _);
-            var settingsBtn = MenuButton("Settings", "Setări", TextureGen.LoadSprite("icon_interact"), U.ButtonColor, out _);
+            var settingsBtn = MenuButton("Settings", "Setări", TextureGen.LoadSprite("icon_settings"), U.ButtonColor, out _);
             var quit = MenuButton("Quit", "Ieșire", TextureGen.LoadSprite("icon_stop"), new Color(0.45f, 0.2f, 0.22f), out _);
 
             var footer = U.Txt("Footer", canvas.transform,

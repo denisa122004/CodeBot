@@ -6,37 +6,48 @@ Ultima actualizare: 2026-12-07. Specificația: `Docs/PROJECT_SPEC.md`. Instrucț
 
 | # | Etapă | Stare |
 |---|-------|-------|
-| 1 | Proiect Unity 6000.6.4f1 URP, Git, .gitignore/.gitattributes | ✅ terminat, verificat, pe GitHub |
-| 2 | Logica de bază (grilă, comenzi, simulare, validare) + niveluri | ✅ cod + teste EditMode trec |
-| 3 | Runtime: robot, mecanisme, sincronizare fizică, cameră, UI, salvare, audio | 🟡 cod scris și compilat; **nerulat încă în scenă** |
-| 4 | Generatorul din editor (texturi, materiale, meshuri, prefaburi, animații, audio, font, UI, scene) | 🟡 în lucru |
-| 5 | Meniuri, setări, progres – integrare în scene | ⏳ după generator |
-| 6 | Aspect final, Animator, sunete, efecte – verificare vizuală | ⏳ |
-| 7 | Teste PlayMode, build macOS (+WebGL), arhive, documentație | ⏳ |
+| 1 | Proiect Unity 6000.6.4f1 URP, Git, .gitignore/.gitattributes | ✅ terminat, pe GitHub |
+| 2 | Logica de bază (grilă, comenzi, simulare, validare) + 12 niveluri | ✅ testat (EditMode) |
+| 3 | Runtime: robot, mecanisme, sincronizare fizică, cameră, UI, salvare, audio | ✅ testat (PlayMode + build) |
+| 4 | Generatorul din editor (texturi, materiale, meshuri, prefaburi, animații, audio, font, UI, scene) | ✅ rulat, idempotent |
+| 5 | Meniuri, setări, progres | ✅ funcționale (testate parțial automat, vezi mai jos) |
+| 6 | Aspect final, Animator, sunete, efecte | 🟡 verificat vizual prin capturi; sunetul NEverificat auditiv |
+| 7 | Build macOS ✅ · build WebGL ✅ (generat, 49 MB) · documentație ✅ (MD + HTML/PDF/DOCX) · arhive: script `Tools/make_delivery.sh` · sesiuni de testare cu jucători ⏳ | |
 
-## Terminat și verificat
+## Verificat automat (2026-12-07)
 
-- Proiect creat din template-ul local `com.unity.template.urp-blank-17.2.1`; pachete inutile eliminate; doar Input System.
-- `Assets/CodeBot/Scripts/Core`: `GridSimulator` (reguli deterministe), `ProgramModel` (editare, Repetă 2–5, fără imbricare, limită de blocuri, max. 200 pași), `ProgramCompiler`, `LevelLayout` (parser hartă), `FailText`.
-- `Tools/levels.json`: 12 niveluri în 3 zone, cu texte în română și soluții documentate. `Tools/level_solver.py`: BFS pentru proiectare (oglindă a regulilor).
-- **Teste EditMode: 68 trec, 0 eșuează** (12 „inconclusive” – așteaptă asset-urile generate). Includ: toate cele 12 soluții câștigă; niciun nivel nu se câștigă fără energie; Repetă valid/invalid; lasere; porți; poduri; teleportare; resetare; determinism.
+- **EditMode: 80/80** – logica comenzilor, Repetă valid/invalid, limite, toate regulile, cele 12 soluții câștigă,
+  niciun nivel nu se câștigă fără energie (BFS), asset-urile generate corespund `Tools/levels.json`.
+- **PlayMode: 17/17** în scena reală Game:
+  - soluțiile celor 12 niveluri câștigă; toate evenimentele (colectare, destinație, lasere, consolă, teleportare) sunt
+    confirmate de trigger-ele/raycast-ul Unity, **0 aplicate ca rezervă**; progresul se salvează și deblochează nivelul următor;
+  - destinația fără energie → eșec „obiectiv incomplet”;
+  - pauză (simularea nu avansează), oprire + resetare în timpul execuției (robot, energie, program păstrat), a doua execuție
+    simultană refuzată, editare blocată în execuție;
+  - Repetă neînchis refuzat înainte de execuție; prezentarea nivelului apare la trecerea între niveluri;
+    meniul principal pornește fără panouri deschise.
+- **Build macOS** (`Builds/macOS/CodeBot.app`, universal arm64 + x86_64, ~117 MB) pornește; în modul de captură
+  toate cele 12 niveluri au fost rezolvate în build cu 0 evenimente de rezervă. Capturile reale au fost inspectate
+  (meniu, selectare nivel, prezentare, execuție cu Repetă, lasere, ecranul de final).
+- Generatorul rulat de două ori consecutiv: a doua rulare nu raportează nicio modificare manuală falsă.
 
-## Scris, compilat, dar NEVERIFICAT în joc
+## Necesită verificare manuală (studentă)
 
-- Runtime: `LevelController` (execuție pas cu pas, pauză, oprire/resetare, câștig/eșec), `PhysicsEventSync` (trigger-ele Unity confirmă evenimentele logice, cu rezervă contorizată), `RobotView` (mișcare + Animator), vederi pentru energie/destinație/porți/poduri/console/lasere/teleportoare/zona de cădere, `CameraRig`, `LevelBuilder`.
-- UI: `GameUI`, `ProgramPanelUI`, `CommandBlockView`, `LaserTimelineUI`, `MainMenuUI`, `SettingsPanelUI`, `ConfirmDialog`, `OverlayPanel`, `GameInput` (scurtături).
-- `SaveSystem` (PlayerPrefs JSON), `GameSession`, `AudioManager`.
-- Generator (parțial): `GenGuard` (manifest SHA-1 contra suprascrierii modificărilor manuale), `TextureGen`, `MaterialGen`, `MeshGen`, `PrefabGen`, `AnimGen`, `AudioGen` – compilează, **nu au fost rulate încă**.
+- Sunetul și muzica (volume, potrivire) – nu pot fi ascultate automat.
+- Interacțiunea reală cu mouse/tastatură (click pe butoane, scurtături, rotire cameră Q/E, zoom).
+- Durata de joc ≥ 30 min – doar prin sesiuni reale cu jucători (protocol în documentație). NU este măsurată.
 
-## Pașii următori (în ordine)
+## Pașii următori
 
-1. Generator: `FontGen` (TMP Essentials + font LiberationSans cu diacritice), `DataGen` (LevelData/catalog/teme/GameResources/UISkin), `UIGen` + `SceneGen` (MainMenu, Game), setări Player/URP/Build Settings, meniul `CodeBot ▸ Generează tot` și metoda batch.
-2. Rularea generatorului în batch mode; corectarea erorilor; re-rularea testelor (inclusiv `GeneratedAssetMatchesJson`).
-3. Teste PlayMode: rularea soluțiilor celor 12 niveluri în scena reală, cu verificarea că `FallbackCount == 0`; salvare/progres; butoane.
-4. Build macOS + rulare automată cu capturi de ecran; inspectarea vizuală a capturilor.
-5. Ajustări vizuale, documentație (Docs/), arhive pentru predare, build WebGL.
+1. Rulare `bash Tools/make_delivery.sh` după ultimul commit → `Predare/` (arhive + SHA256), apoi încărcare manuală în Drive (`Docs/Predare.md`).
+2. Verificări manuale ale studentei (sunet, mouse/tastatură, 16:9, DOCX în Word, salvare după repornire).
+3. Sesiuni de testare cu jucători (`Docs/Protocol_testare.md`) și ajustarea nivelurilor după rezultate.
 
-## Probleme / note
+## Note tehnice
 
-- Batch mode cere Unity Hub pornit și autentificat (rezolvat de studentă pe 2026-12-07).
-- Durata de joc (țintă 30–45 min) NU este verificată: necesită sesiuni reale de testare (protocol în documentație).
+- Batch mode cere Unity Hub pornit și autentificat.
+- Burst AOT dezactivat pentru macOS (`ProjectSettings/BurstAotSettings_StandaloneOSX.json`): instrumentul `llvm-lipo`
+  din instalarea Unity nu are drept de execuție; proiectul nu folosește Burst.
+- Documentația de semestru: sursa `Docs/Documentatie_semestru/CodeBot_documentatie.html`; PDF cu Chrome headless,
+  DOCX cu `python3 Tools/html_to_docx.py`. Nivelurile/soluțiile: `python3 Tools/make_level_docs.py`.
+- Modul de captură: `CodeBot.app/Contents/MacOS/CodeBot -codebotCapture <folder> -codebotSolutions <Tools/levels.json>`.

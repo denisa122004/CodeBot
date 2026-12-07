@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>CodeBot – Programează robotul – Documentație</title>
+<style>
+  @page { size: A4; margin: 2.2cm 2cm 2.2cm 2.5cm; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.45; color: #111; }
+  h1 { font-size: 17pt; margin: 0 0 12pt; page-break-before: always; }
+  h2 { font-size: 14pt; margin: 16pt 0 8pt; }
+  h3 { font-size: 12.5pt; margin: 12pt 0 6pt; }
+  p { text-align: justify; margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 8pt 0; }
+  li { margin-bottom: 3pt; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 10pt; }
+  pre { font-family: Menlo, Consolas, monospace; font-size: 9.5pt; background: #f3f3f3; padding: 6pt; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 10.5pt; }
+  th, td { border: 1px solid #777; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #e6e6e6; }
+  figure { margin: 10pt 0 12pt; text-align: center; page-break-inside: avoid; }
+  figure img { width: 100%; max-width: 16cm; border: 1px solid #999; }
+  figcaption { font-size: 10.5pt; font-style: italic; margin-top: 4pt; }
+  .cover { text-align: center; height: 25cm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .top { font-size: 14pt; font-weight: bold; line-height: 1.5; }
+  .cover .mid .t1 { font-size: 26pt; font-weight: bold; letter-spacing: 1pt; margin-bottom: 18pt; }
+  .cover .mid .t2 { font-size: 14pt; margin-bottom: 8pt; }
+  .cover .mid .t3 { font-size: 20pt; font-weight: bold; }
+  .cover .people { display: flex; justify-content: space-between; text-align: left; font-size: 13pt; line-height: 1.6; }
+  .cover .bottom { font-size: 14pt; font-weight: bold; }
+  .toc { list-style: none; padding-left: 0; font-size: 13pt; line-height: 1.9; }
+  .toc ul { list-style: none; padding-left: 1.2cm; font-size: 12pt; line-height: 1.6; }
+  .note { font-size: 10.5pt; color: #333; }
+</style>
+</head>
+<body>
+
+<!-- ============ COPERTA ============ -->
+<div class="cover">
+  <div class="top">
+    UNIVERSITATEA „DUNĂREA DE JOS” DIN GALAȚI<br>
+    FACULTATEA DE AUTOMATICĂ, CALCULATOARE,<br>INGINERIE ELECTRICĂ ȘI ELECTRONICĂ
+  </div>
+  <div class="mid">
+    <div class="t1">PROIECT DE SEMESTRU</div>
+    <div class="t2">Disciplina: Sisteme de programare vizuală</div>
+    <div class="t2">Tema:</div>
+    <div class="t3">CodeBot – Programează robotul</div>
+  </div>
+  <div class="people">
+    <div><b>Îndrumător:</b><br>Ș.l. dr. ing. Cristina Elena ANTON</div>
+    <div><b>Studentă:</b><br>Lupu Denisa Eleonora<br>Grupa 22C41B<br>Calculatoare, anul IV</div>
+  </div>
+  <div class="bottom">Galați, 2026</div>
+</div>
+
+<!-- ============ CUPRINS ============ -->
+<h1>Cuprins</h1>
+<ol class="toc">
+  <li>1. Introducere și tipul jocului
+    <ul><li>1.1 Ideea jocului</li><li>1.2 Genul și publicul</li><li>1.3 Obiectivele proiectului</li></ul></li>
+  <li>2. Platforma Unity și asset-urile
+    <ul><li>2.1 Unity și Universal Render Pipeline</li><li>2.2 Pachetele folosite</li><li>2.3 Asset-urile proiectului</li><li>2.4 Generarea automată a conținutului</li></ul></li>
+  <li>3. Tehnologiile, logica și scopul jocului
+    <ul><li>3.1 Scopul și regulile</li><li>3.2 Arhitectura aplicației</li><li>3.3 Editorul vizual de comenzi</li><li>3.4 Simularea pe grilă și laserele</li><li>3.5 Coliziuni și trigger-e</li><li>3.6 Animații, sunet, lumină și cameră</li><li>3.7 Salvarea progresului</li><li>3.8 Testarea</li></ul></li>
+  <li>4. Prezentarea aplicației
+    <ul><li>4.1 Meniul principal</li><li>4.2 Interfața din joc</li><li>4.3 Cele trei zone și nivelurile</li><li>4.4 Reușita, eșecul și finalul jocului</li><li>4.5 Corespondența cu cerințele</li></ul></li>
+  <li>5. Concluzii</li>
+  <li>6. Bibliografie / webografie</li>
+</ol>
+
+<!-- ============ 1 ============ -->
+<h1>1. Introducere și tipul jocului</h1>
+
+<h2>1.1 Ideea jocului</h2>
+<p>CodeBot este un joc 3D de tip puzzle în care jucătorul nu controlează direct personajul, ci îl <b>programează</b>.
+Povestea este simplă: o stație de cercetare s-a oprit, iar singurul care o poate reporni este un mic robot, CodeBot.
+Pentru fiecare nivel jucătorul vede harta de sus, construiește din blocuri o secvență de comenzi (Înainte, Stânga, Dreapta,
+Salt, Interacțiune, Așteaptă, Repetă) și apasă <b>Execută</b>. Robotul urmează comenzile în ordine, câte un pas pe rând.
+Dacă programul este greșit, robotul se oprește, jocul explică de ce, iar jucătorul își corectează programul și reîncearcă.</p>
+
+<h2>1.2 Genul și publicul</h2>
+<p>Jocul face parte din categoria jocurilor de logică și programare vizuală. Nu este nevoie de cunoștințe de programare:
+comenzile sunt introduse treptat, primele niveluri sunt explicative, iar ultimele cer planificare (ordinea colectării,
+sincronizarea cu laserele, folosirea buclelor). Jocul se potrivește elevilor și studenților care învață noțiunile de
+secvență, buclă și depanare, dar și oricui îi plac puzzle-urile.</p>
+
+<h2>1.3 Obiectivele proiectului</h2>
+<ul>
+  <li>un joc 3D complet în Unity, cu meniu, setări, 12 niveluri în trei zone și salvarea progresului;</li>
+  <li>un editor vizual de comenzi cu bucle („Repetă”), validare și execuție pas cu pas;</li>
+  <li>mecanici diverse: colectarea energiei, console, porți, poduri, salturi, apă, teleportoare și lasere periodice;</li>
+  <li>acoperirea tuturor celor 12 categorii din grila de evaluare prin elemente vizibile în joc;</li>
+  <li>cod organizat, documentat și verificat prin teste automate;</li>
+  <li>un executabil pentru macOS.</li>
+</ul>
+
+<!-- ============ 2 ============ -->
+<h1>2. Platforma Unity și asset-urile</h1>
+
+<h2>2.1 Unity și Universal Render Pipeline</h2>
+<p>Proiectul a fost realizat în <b>Unity 6000.6.4f1</b> (Unity 6), pornind de la șablonul <b>Universal 3D</b>, care folosește
+Universal Render Pipeline (URP). URP este potrivit pentru un joc stilizat low-poly: oferă umbre în timp real,
+materiale PBR, post-procesare (Bloom, Tonemapping, Vignette) și performanță bună pe un laptop. Proiectul folosește
+spațiul de culoare Linear, umbre soft cu două cascade și anti-aliasing MSAA 4×.</p>
+
+<h2>2.2 Pachetele folosite</h2>
+<table>
+  <tr><th>Pachet</th><th>Rol în proiect</th></tr>
+  <tr><td>Universal RP 17.6.0</td><td>randarea, luminile, umbrele, post-procesarea</td></tr>
+  <tr><td>Input System 1.20.0</td><td>scurtăturile de la tastatură și controlul camerei (singurul sistem de input activ)</td></tr>
+  <tr><td>uGUI 2.6.0 + TextMeshPro</td><td>interfața (Canvas, butoane, slidere, liste) și textul cu diacritice</td></tr>
+  <tr><td>Test Framework 1.8.0</td><td>testele automate EditMode și PlayMode</td></tr>
+</table>
+<p>Am eliminat din șablon pachetele care nu erau folosite (de exemplu Visual Scripting și cele pentru 2D),
+pentru ca proiectul să fie mai mic și să se deschidă mai repede.</p>
+
+<h2>2.3 Asset-urile proiectului</h2>
+<p>Nu am folosit asset-uri cumpărate sau descărcate. Toate modelele, texturile, materialele, animațiile, efectele de
+particule, sunetele și muzica sunt <b>create prin cod</b>, de scripturile din folderul <code>Assets/CodeBot/Editor/Generator</code>:</p>
+<ul>
+  <li><b>Modele 3D</b> – robotul, platformele, zidurile, consolele, porțile, podurile, laserele, copacii și decorul sunt
+      compuse din primitivele Unity și din câteva meshuri generate (con, cristal, inel, piatră), în stil low-poly;</li>
+  <li><b>Texturi</b> – podelele celor trei zone, panourile, metalul, apa, iarba și iconițele interfeței sunt desenate
+      procedural și salvate ca PNG;</li>
+  <li><b>Materiale</b> – materiale URP Lit, transparente și emisive, plus trei skybox-uri procedurale (câte unul pe zonă);</li>
+  <li><b>Sunete</b> – 20 de efecte sonore și o muzică de fundal, sintetizate din unde și zgomot și salvate ca WAV;</li>
+  <li><b>Font</b> – Liberation Sans (licență SIL Open Font License 1.1), inclus în resursele TextMeshPro, convertit într-un
+      font SDF care conține toate diacriticele românești.</li>
+</ul>
+<p>Lista completă a resurselor și licențelor se află în fișierul <code>Docs/Asseturi_si_licente.md</code>.</p>
+
+<h2>2.4 Generarea automată a conținutului</h2>
+<p>Pentru a nu construi manual zeci de obiecte, am scris un generator care apare în meniul <b>CodeBot → Generează tot</b>.
+Acesta folosește API-ul editorului Unity (<code>AssetDatabase</code>, <code>PrefabUtility</code>, <code>EditorSceneManager</code>,
+<code>AnimatorController</code>) și creează, în ordine: texturile, meshurile, materialele, fontul, clipurile și controller-ul
+de animație, sunetele, cele 38 de prefaburi, nivelurile (ScriptableObjects), cele două scene cu toată interfața și lista
+scenelor pentru build. Generatorul poate fi rulat de mai multe ori: actualizează fișierele pe loc, fără să creeze dubluri,
+iar dacă un fișier generat a fost modificat manual, cere confirmare înainte să-l suprascrie (păstrează pentru fiecare fișier
+o amprentă SHA-1). Scenele și asset-urile generate sunt salvate în proiect, deci jocul se poate deschide și rula direct.</p>
+
+<!-- ============ 3 ============ -->
+<h1>3. Tehnologiile, logica și scopul jocului</h1>
+
+<h2>3.1 Scopul și regulile</h2>
+<p>Scopul fiecărui nivel este ca robotul să ajungă pe platforma de destinație după ce a colectat toate celulele de
+energie. Regulile sunt aceleași în tot jocul și sunt explicate în secțiunea „Cum se joacă”:</p>
+<ul>
+  <li><b>Înainte</b> mută robotul o celulă în direcția în care privește; <b>Stânga/Dreapta</b> îl rotesc cu 90°;</li>
+  <li><b>Salt</b> trece peste celula din față și aterizează la două celule; se poate sări peste gol, apă sau o piatră,
+      dar nu peste ziduri, console sau porți închise;</li>
+  <li><b>Interacțiune</b> activează consola din fața robotului, care deschide/închide porțile și extinde/retrage podurile
+      din același grup (aceeași culoare);</li>
+  <li><b>Așteaptă</b> consumă un pas; <b>Repetă</b> execută un grup de comenzi de 2–5 ori;</li>
+  <li>căderea în gol sau în apă, lovirea unui obstacol și atingerea unui laser activ duc la eșec;</li>
+  <li>destinația devine activă (verde) doar după colectarea întregii energii.</li>
+</ul>
+
+<h2>3.2 Arhitectura aplicației</h2>
+<p>Codul (aproximativ 60 de scripturi C#) este împărțit pe responsabilități, în assembly-uri separate:</p>
+<table>
+  <tr><th>Folder</th><th>Conținut</th></tr>
+  <tr><td><code>Scripts/Core</code></td><td>logica pură: programul (<code>ProgramModel</code>), compilatorul buclelor (<code>ProgramCompiler</code>), harta (<code>LevelLayout</code>), simulatorul (<code>GridSimulator</code>) – fără dependențe de scenă, deci testabile</td></tr>
+  <tr><td><code>Scripts/Data</code></td><td>ScriptableObjects: <code>LevelData</code> (un nivel), <code>LevelCatalog</code>, <code>ZoneTheme</code> (culori, cer, lumină pe zonă), <code>GameResources</code> (prefaburi)</td></tr>
+  <tr><td><code>Scripts/Gameplay</code></td><td><code>LevelController</code> (coordonarea nivelului), <code>LevelBuilder</code> (construirea hărții din prefaburi), <code>RobotView</code>, mecanismele, trigger-ele, camera</td></tr>
+  <tr><td><code>Scripts/UI</code></td><td>meniul, HUD-ul, editorul de program, panourile de reușită/eșec/pauză, setările</td></tr>
+  <tr><td><code>Scripts/Audio</code>, <code>Scripts/Game</code></td><td>sunetul, salvarea progresului și trecerea între scene</td></tr>
+  <tr><td><code>Editor</code></td><td>generatorul și scriptul de build (nu intră în executabil)</td></tr>
+  <tr><td><code>Tests</code></td><td>teste EditMode și PlayMode</td></tr>
+</table>
+<p>Nivelurile sunt descrise ca hărți text într-un singur fișier (<code>Tools/levels.json</code>): fiecare caracter reprezintă o celulă
+(podea, zid, apă, energie, consolă, poartă, pod, laser, teleportor). Generatorul transformă fiecare nivel într-un asset
+<code>LevelData</code>, iar în joc <code>LevelBuilder</code> instanțiază prefabul potrivit pentru fiecare celulă. Astfel,
+un nivel nou se adaugă fără cod nou.</p>
+
+<h2>3.3 Editorul vizual de comenzi</h2>
+<p>Panoul „Program” din dreapta conține butoanele comenzilor disponibile în nivel și lista numerotată a programului.
+Comenzile se adaugă cu click sau cu tastele 1–8; o comandă nouă se inserează după blocul selectat. Se pot șterge blocul
+selectat, ultimul bloc sau tot programul. Blocul <b>Repetă</b> deschide un grup, marcat vizual prin culoare și indentare,
+care se închide cu <b>Sfârșit repetare</b>; numărul de repetări se alege cu butoanele – și + (2–5). Înainte de execuție,
+programul este validat: un grup neînchis, un grup gol, o buclă în altă buclă sau depășirea limitei de blocuri sunt
+semnalate cu un mesaj clar. În timpul execuției editarea este blocată, comanda curentă este evidențiată, iar pentru bucle
+se afișează și repetarea curentă (de exemplu „repetarea 3/5”). Pauza, viteza 1×/2× și oprirea cu resetare rămân disponibile.</p>
+<p>Unele niveluri au o <b>limită de blocuri</b>: fiecare comandă înseamnă un bloc, iar un grup Repetă înseamnă un bloc plus
+comenzile din interior, numărate o singură dată. Așa, buclele devin necesare, nu doar opționale.</p>
+
+<h2>3.4 Simularea pe grilă și laserele</h2>
+<p>Inima jocului este clasa <code>GridSimulator</code>. Ea primește starea curentă (poziția, orientarea, energia colectată,
+starea mecanismelor) și o comandă, și întoarce noua stare și lista de evenimente (deplasare, colectare, activare, teleportare,
+eșec). Simulatorul nu depinde de timp sau de cadre, așa că <b>același program dă mereu același rezultat</b>; pauza sau
+viteza animației schimbă doar modul în care este afișat rezultatul.</p>
+<p>Laserele au un ritm fix, legat de pașii programului: un laser cu perioada <i>p</i>, <i>k</i> pași activi și decalajul <i>d</i>
+este activ la pasul <i>t</i> dacă <code>(t + d) mod p &lt; k</code>. Pe durata unui pas, robotul nu are voie să intre într-un laser
+activ (nici în timpul saltului), iar la finalul pasului laserele trec în starea următoare – dacă se aprind peste robot, nivelul
+este pierdut. Un laser care urmează să se aprindă clipește portocaliu, iar bara „Ritmul laserelor” arată starea pentru
+următorii pași, deci jucătorul poate planifica folosind comanda Așteaptă.</p>
+
+<h2>3.5 Coliziuni și trigger-e</h2>
+<p>Pe lângă simulator, jocul folosește fizica Unity reală. Robotul are un Rigidbody cinematic și un collider; celulele de
+energie, destinația, laserele, teleportoarele și zona de cădere au collidere de tip trigger, iar metodele
+<code>OnTriggerEnter</code>/<code>OnTriggerStay</code> raportează contactul. Un senzor în fața robotului detectează obstacolele,
+iar consola este găsită printr-un <code>Physics.Raycast</code>. La cădere, Rigidbody-ul devine dinamic și robotul cade sub
+efectul gravitației.</p>
+<p>Clasa <code>PhysicsEventSync</code> leagă cele două lumi: simulatorul anunță ce evenimente trebuie să apară în pasul curent,
+iar trigger-ele le confirmă. Doar evenimentele așteptate sunt acceptate, deci nu pot apărea colectări duble sau evenimente
+declanșate accidental în timpul unei resetări. Testele automate verifică faptul că, la rezolvarea tuturor nivelurilor,
+toate evenimentele sunt confirmate de fizică.</p>
+
+<h2>3.6 Animații, sunet, lumină și cameră</h2>
+<p><b>Animator.</b> Robotul are un Animator Controller (<code>Robot.controller</code>) cu stările Idle, Move, Jump, Interact,
+Success și Fail și șase clipuri de animație salvate ca asset-uri. Clipurile animă piesele robotului (corp, cap, brațe,
+picioare, antenă), iar poziția pe grilă este controlată exclusiv din cod (fără root motion). Și mecanismele au animații:
+porțile culisează, podurile se extind, energia se rotește și plutește, destinația pulsează.</p>
+<p><b>Particule.</b> Colectarea energiei, activarea consolei, teleportarea, căderea în apă, lovirea și reușita au efecte de particule.</p>
+<p><b>Sunet.</b> <code>AudioManager</code> redă efecte pentru adăugarea și ștergerea comenzilor, mers, rotire, salt, aterizare,
+colectare, console, mecanisme, teleportare, laser, eșec și reușită, plus muzica de fundal. Volumele se reglează din Setări.</p>
+<p><b>Lumină și cameră.</b> Fiecare zonă are lumina, cerul și ceața ei. Camera este ortografică, în vedere izometrică, și
+încadrează automat harta în spațiul lăsat liber de interfață; poate fi rotită (Q/E), apropiată (rotița mouse-ului) și recentrată (F).</p>
+
+<h2>3.7 Salvarea progresului</h2>
+<p><code>SaveSystem</code> păstrează local, în format JSON, nivelurile deblocate și terminate, cel mai bun rezultat pe nivel,
+ultimul nivel jucat și setările. Butonul „Continuă” din meniu deschide nivelul potrivit, iar resetarea progresului cere confirmare.</p>
+
+<h2>3.8 Testarea</h2>
+<p>Proiectul conține 97 de teste automate, rulate cu Unity Test Framework:</p>
+<ul>
+  <li><b>80 de teste EditMode</b> – editorul de program și validarea buclelor, regulile simulatorului (ziduri, porți, poduri,
+      salturi, apă, lasere, teleportoare), determinismul, faptul că fiecare nivel are soluție și că niciun nivel nu poate fi
+      câștigat fără toată energia (căutare exhaustivă în spațiul stărilor);</li>
+  <li><b>17 teste PlayMode</b> – în scena reală a jocului: soluțiile celor 12 niveluri câștigă, progresul se salvează,
+      pauza și oprirea în timpul execuției, refuzul unui program invalid, meniul principal.</li>
+</ul>
+<p>Toate testele trec. Pe lângă teste, jocul a fost rulat în executabilul macOS într-un mod automat de captură, care a rezolvat
+toate nivelurile și a salvat capturile de ecran folosite în această documentație.</p>
+
+<!-- ============ 4 ============ -->
+<h1>4. Prezentarea aplicației</h1>
+<p class="note">Toate imaginile din acest capitol sunt capturi reale din executabilul macOS al jocului.</p>
+
+<h2>4.1 Meniul principal</h2>
+<p>Meniul principal afișează titlul, o mică scenă 3D cu robotul în laborator și butoanele Joacă (sau Continuă), Selectare nivel,
+Cum se joacă, Setări și Ieșire. Sub titlu este indicat nivelul de la care se continuă.</p>
+<figure><img src="../Screenshots/menu.jpg" alt="Meniul principal"><figcaption>Figura 1. Meniul principal</figcaption></figure>
+<p>Ecranul de selectare a nivelurilor grupează cele 12 niveluri pe cele trei zone. Nivelurile neterminate încă sunt blocate,
+iar cele terminate sunt marcate.</p>
+<figure><img src="../Screenshots/menu_levels.jpg" alt="Selectare nivel"><figcaption>Figura 2. Selectarea nivelului</figcaption></figure>
+<figure><img src="../Screenshots/menu_howto.jpg" alt="Cum se joacă"><figcaption>Figura 3. Ecranul „Cum se joacă” (6 pagini cu regulile și comenzile)</figcaption></figure>
+<figure><img src="../Screenshots/menu_settings.jpg" alt="Setări"><figcaption>Figura 4. Setările: volum general, muzică, efecte sonore, ecran complet</figcaption></figure>
+
+<h2>4.2 Interfața din joc</h2>
+<p>La începutul fiecărui nivel apare o scurtă prezentare a obiectivului, iar comenzile noi sunt marcate în paletă cu eticheta „NOU”. Interfața din joc are trei zone:
+sus – zona, nivelul, obiectivul, energia colectată, numărul încercării și pasul curent, plus butoanele Pauză, Ajutor și Indiciu;
+în dreapta – editorul de program; jos – mesajele și, în nivelurile cu lasere, bara cu ritmul laserelor.</p>
+<figure><img src="../Screenshots/level01_intro.jpg" alt="Prezentarea nivelului"><figcaption>Figura 5. Prezentarea nivelului 1</figcaption></figure>
+<figure><img src="../Screenshots/level04_running.jpg" alt="Nivelul 4"><figcaption>Figura 6. Nivelul 4 în execuție: comanda curentă (#11) este evidențiată, consola deschide poarta</figcaption></figure>
+
+<h2>4.3 Cele trei zone și nivelurile</h2>
+<p><b>Zona 1 – Laboratorul</b> (nivelurile 1–4) introduce mersul, rotirile, colectarea energiei și consola care deschide o poartă.
+<b>Zona 2 – Grădina tehnologică</b> (nivelurile 5–8) este o zonă exterioară, cu insule, apă, copaci, iarbă și flori;
+aici apar saltul, podurile și teleportoarele. <b>Zona 3 – Centrala</b> (nivelurile 9–12) aduce laserele, comanda Așteaptă
+și bucla Repetă, iar ultimul nivel combină toate mecanicile pentru a reporni stația.</p>
+<table>
+  <tr><th>Nr.</th><th>Nivel</th><th>Ce se învață / mecanica principală</th></tr>
+  <tr><td>1</td><td>Primii pași</td><td>comanda Înainte, destinația</td></tr>
+  <tr><td>2</td><td>Colțuri</td><td>rotirile stânga/dreapta</td></tr>
+  <tr><td>3</td><td>Celule de energie</td><td>colectarea a 3 celule înainte de destinație</td></tr>
+  <tr><td>4</td><td>Poarta laboratorului</td><td>Interacțiune, consolă și poartă</td></tr>
+  <tr><td>5</td><td>Saltul</td><td>salt peste apă și pietre</td></tr>
+  <tr><td>6</td><td>Podurile</td><td>poduri extinse/retrase de o consolă</td></tr>
+  <tr><td>7</td><td>Livada de energie</td><td>4 celule, obstacole, teleportor, alegerea ordinii</td></tr>
+  <tr><td>8</td><td>Ecluza</td><td>combinarea salturilor, porților și consolelor</td></tr>
+  <tr><td>9</td><td>Lasere</td><td>lasere periodice și Așteaptă</td></tr>
+  <tr><td>10</td><td>Bucla</td><td>Repetă, cu limită de 6 blocuri</td></tr>
+  <tr><td>11</td><td>Sincronizare</td><td>bucle sincronizate cu ritmul laserelor, limită de 18 blocuri</td></tr>
+  <tr><td>12</td><td>Repornirea stației</td><td>toate mecanicile, 3 nuclee de energie, limită de 23 de blocuri</td></tr>
+</table>
+<figure><img src="../Screenshots/level05_running.jpg" alt="Nivelul 5"><figcaption>Figura 7. Nivelul 5 – grădina tehnologică: insule, apă, copaci și salturi</figcaption></figure>
+<figure><img src="../Screenshots/level07_running.jpg" alt="Nivelul 7"><figcaption>Figura 8. Nivelul 7 – livada de energie, cu teleportoare (mov)</figcaption></figure>
+<figure><img src="../Screenshots/level09_running.jpg" alt="Nivelul 9"><figcaption>Figura 9. Nivelul 9 – laserele și bara „Ritmul laserelor” (roșu = activ)</figcaption></figure>
+<figure><img src="../Screenshots/level10_running.jpg" alt="Nivelul 10"><figcaption>Figura 10. Nivelul 10 – bucla Repetă în execuție, cu repetarea curentă afișată</figcaption></figure>
+<figure><img src="../Screenshots/level12_map.jpg" alt="Nivelul 12"><figcaption>Figura 11. Nivelul 12 – puzzle-ul final din centrală</figcaption></figure>
+
+<h2>4.4 Reușita, eșecul și finalul jocului</h2>
+<p>La reușită apare un panou cu numărul de blocuri folosite, pașii executați și încercările, cu opțiunile Următorul nivel,
+Rejoacă și Meniu. La eșec, jocul explică motivul concret (obstacol, cădere în apă sau în gol, laser, salt blocat sau obiectiv
+incomplet), iar butonul Reîncearcă resetează nivelul păstrând programul. După ultimul nivel apare ecranul de final, care
+confirmă repornirea stației și permite întoarcerea la selectarea nivelurilor.</p>
+<figure><img src="../Screenshots/level02_result.jpg" alt="Nivel reușit"><figcaption>Figura 12. Panoul de reușită</figcaption></figure>
+<figure><img src="../Screenshots/level12_result.jpg" alt="Final"><figcaption>Figura 13. Ecranul de final al jocului</figcaption></figure>
+
+<h2>4.5 Corespondența cu cerințele</h2>
+<table>
+  <tr><th>#</th><th>Cerință</th><th>Implementare în CodeBot</th></tr>
+  <tr><td>1</td><td>Deplasare / salt</td><td>comenzile Înainte, Stânga, Dreapta, Salt; mișcare lină între celule, salt pe arc</td></tr>
+  <tr><td>2</td><td>Material / textură</td><td>materiale URP generate, texturi procedurale pe podele, panouri, apă</td></tr>
+  <tr><td>3</td><td>Mediu: copaci / iarbă</td><td>grădina tehnologică (nivelurile 5–8): copaci, iarbă, flori, insule</td></tr>
+  <tr><td>4</td><td>Apă / skybox</td><td>apă animată în grădină, cădere în apă; skybox diferit pe fiecare zonă</td></tr>
+  <tr><td>5</td><td>Lumină / cameră</td><td>lumină direcțională cu umbre, lumini punctuale, post-procesare; cameră izometrică adaptivă</td></tr>
+  <tr><td>6</td><td>Prefabs</td><td>38 de prefaburi (robot, celule, mecanisme, decor, efecte) din care se construiesc nivelurile</td></tr>
+  <tr><td>7</td><td>Particule / teleportare</td><td>efecte de particule la colectare, activare, reușită etc.; teleportoare</td></tr>
+  <tr><td>8</td><td>Meniu</td><td>meniu principal, selectare nivel, cum se joacă, setări, pauză</td></tr>
+  <tr><td>9</td><td>Sunet</td><td>20 de efecte sonore și muzică de fundal, volume reglabile</td></tr>
+  <tr><td>10</td><td>Animații / Animator</td><td>Animator Controller cu 6 stări și clipuri; animațiile mecanismelor</td></tr>
+  <tr><td>11</td><td>Coliziuni / triggers</td><td>trigger-e pentru energie, destinație, lasere, apă, teleportoare; senzor de obstacole; Raycast</td></tr>
+  <tr><td>12</td><td>Scripturi</td><td>~60 de scripturi C# organizate pe module, 97 de teste automate</td></tr>
+</table>
+
+<!-- ============ 5 ============ -->
+<h1>5. Concluzii</h1>
+<p>Proiectul CodeBot a avut ca scop realizarea unui joc 3D complet în Unity, în care jucătorul rezolvă puzzle-uri prin
+programarea unui robot. Jocul final conține 12 niveluri în trei zone vizual diferite, un editor vizual de comenzi cu bucle
+și validare, mecanici variate (energie, console, porți, poduri, salturi, apă, teleportoare, lasere periodice), meniu,
+setări și salvarea progresului.</p>
+<p>Din punct de vedere tehnic, cea mai importantă decizie a fost separarea logicii jocului de reprezentarea vizuală:
+un simulator determinist decide rezultatul fiecărui pas, iar scena Unity îl animă și îl confirmă prin coliziuni reale.
+Această separare a permis testarea automată a regulilor și a tuturor nivelurilor, și a făcut ca rezultatul unui program
+să nu depindă de viteza animației. A doua decizie importantă a fost generarea conținutului prin scripturi de editor, care a
+făcut ușoare modificările de aspect și de niveluri pe parcursul dezvoltării.</p>
+<p>Am învățat să lucrez cu componentele principale ale Unity: scene, prefaburi, materiale URP, lumini, Animator, sisteme de
+particule, fizică și trigger-e, interfața uGUI, Input System, ScriptableObjects și Unity Test Framework, precum și cu API-ul
+editorului pentru automatizare.</p>
+<p>Ca direcții de dezvoltare, jocul ar putea primi un editor de niveluri în joc, comenzi condiționale (de tipul „dacă e liber
+în față”), un sistem de stele în funcție de numărul de blocuri și o versiune pentru browser.</p>
+
+<!-- ============ 6 ============ -->
+<h1>6. Bibliografie / webografie</h1>
+<ol>
+  <li>Unity Technologies – <i>Unity Manual</i>, https://docs.unity3d.com/Manual/index.html</li>
+  <li>Unity Technologies – <i>Unity Scripting API</i>, https://docs.unity3d.com/ScriptReference/index.html</li>
+  <li>Unity Technologies – <i>Universal Render Pipeline</i>, https://docs.unity3d.com/Manual/urp/urp-introduction.html</li>
+  <li>Unity Technologies – <i>Input System package</i>, https://docs.unity3d.com/Packages/com.unity.inputsystem@latest</li>
+  <li>Unity Technologies – <i>Unity Test Framework</i>, https://docs.unity3d.com/Packages/com.unity.test-framework@latest</li>
+  <li>Unity Technologies – <i>ScriptableObject</i>, https://docs.unity3d.com/Manual/class-ScriptableObject.html</li>
+  <li>Unity Technologies – <i>Animator Controller</i>, https://docs.unity3d.com/Manual/class-AnimatorController.html</li>
+  <li>Unity Technologies – <i>MonoBehaviour.OnTriggerEnter</i>, https://docs.unity3d.com/ScriptReference/MonoBehaviour.OnTriggerEnter.html</li>
+  <li>Microsoft – <i>C# documentation</i>, https://learn.microsoft.com/dotnet/csharp/</li>
+  <li>SIL International – <i>SIL Open Font License</i>, https://openfontlicense.org</li>
+  <li>Liberation Fonts, https://github.com/liberationfonts/liberation-fonts</li>
+</ol>
+
+</body>
+</html>

@@ -440,6 +440,18 @@ namespace CodeBot.EditorTools
                 Triangle(q, new Vector2(74, 122), new Vector2(30, 58), new Vector2(68, 58)),
                 Triangle(q, new Vector2(54, 6), new Vector2(98, 70), new Vector2(60, 70))));
 
+            // rotiță (setări): inel + 8 dinți
+            Icon("icon_settings", q =>
+            {
+                float d = Mathf.Abs(Circle(q, C, 30f)) - 12f;
+                for (int i = 0; i < 8; i++)
+                {
+                    float a = i * 45f * Mathf.Deg2Rad;
+                    d = Mathf.Min(d, Circle(q, C + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 46f, 11f));
+                }
+                return Mathf.Max(d, -Circle(q, C, 16f));
+            });
+
             void Icon(string name, Func<Vector2, float> sdf)
             {
                 var cv = new Canvas(S, S, clear);
