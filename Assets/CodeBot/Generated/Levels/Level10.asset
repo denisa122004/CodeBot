@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level10
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 10
+  zone: 2
+  title: Bucla
+  objective: "Coboar\u0103 scara de platforme folosind cel mult 6 blocuri."
+  introduction: "Comand\u0103 nou\u0103: \u201ERepet\u0103\u201D. Pune blocul \u201ERepet\u0103\u201D, apoi comenzile care se repet\u0103, apoi \u201ESf\xE2r\u0219it repetare\u201D. Alege num\u0103rul de repet\u0103ri (2\u20135) cu butoanele \u2013 \u0219i +. Un grup \u201ERepet\u0103\u201D se num\u0103r\u0103 ca un singur bloc, la care se adaug\u0103 comenzile din interior. Nu po\u021Bi pune un \u201ERepet\u0103\u201D \xEEn alt \u201ERepet\u0103\u201D."
+  hint: "G\u0103se\u0219te mi\u0219carea care te duce de pe o treapt\u0103 pe urm\u0103toarea."
+  map:
+  - _________
+  - _S.______
+  - __.._____
+  - ___e.____
+  - ____..___
+  - _____e.__
+  - ______.G_
+  - _________
+  startDirection: 1
+  allowedCommands: 127
+  newCommands: 64
+  blockLimit: 6
+  lasers: []

@@ -134,8 +134,13 @@ namespace CodeBot.EditorTools
             m.SetFloat("_Surface", transparent ? 1f : 0f);
             m.SetFloat("_Blend", 0f);
             m.SetOverrideTag("RenderType", transparent ? "Transparent" : "Opaque");
-            m.SetFloat("_SrcBlend", transparent ? (float)BlendMode.SrcAlpha : (float)BlendMode.One);
+            // aceleași valori pe care le setează URP pentru „Alpha” cu „Preserve Specular” activ;
+            // altfel URP le corectează la încărcare și fișierul pare modificat manual
+            m.SetFloat("_BlendModePreserveSpecular", 1f);
+            m.SetFloat("_SrcBlend", (float)BlendMode.One);
             m.SetFloat("_DstBlend", transparent ? (float)BlendMode.OneMinusSrcAlpha : (float)BlendMode.Zero);
+            m.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
+            m.SetFloat("_DstBlendAlpha", transparent ? (float)BlendMode.OneMinusSrcAlpha : (float)BlendMode.Zero);
             m.SetFloat("_ZWrite", transparent ? 0f : 1f);
             if (transparent) m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT"); else m.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
             m.renderQueue = transparent ? (int)RenderQueue.Transparent : -1;

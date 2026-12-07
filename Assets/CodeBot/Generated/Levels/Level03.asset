@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level03
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 3
+  zone: 0
+  title: Celule de energie
+  objective: "Colecteaz\u0103 toate cele 3 celule de energie, apoi mergi la destina\u021Bie."
+  introduction: "Destina\u021Bia se activeaz\u0103 doar dup\u0103 ce robotul a colectat toate celulele de energie. O celul\u0103 se colecteaz\u0103 c\xE2nd robotul se opre\u0219te pe ea. Dac\u0103 ajunge la destina\u021Bie prea devreme, robotul trece mai departe f\u0103r\u0103 s\u0103 c\xE2\u0219tige."
+  hint: "Planific\u0103 un traseu care trece prin toate celulele \xEEnainte de destina\u021Bie. O \xEEntoarcere complet\u0103 \xEEnseamn\u0103 dou\u0103 rotiri."
+  map:
+  - '#########'
+  - '#e..#..e#'
+  - '#.#...#.#'
+  - '#S..#e.G#'
+  - '#########'
+  startDirection: 0
+  allowedCommands: 7
+  newCommands: 0
+  blockLimit: 0
+  lasers: []

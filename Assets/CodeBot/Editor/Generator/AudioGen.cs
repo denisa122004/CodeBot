@@ -184,7 +184,7 @@ namespace CodeBot.EditorTools
                 float t = i / (float)Rate;
                 int bar = Mathf.FloorToInt(t / barLen) % bars;
                 var ch = chords[bar % chords.Length];
-                float inBar = t - Mathf.Floor(t / barLen) * barLen;
+                float inBar = Mathf.Max(0f, t - Mathf.Floor(t / barLen) * barLen);
                 // pad: triunghiulare ușor dezacordate, cu fade la schimbarea acordului
                 float padEnv = Mathf.Clamp01(inBar / 0.4f) * Mathf.Clamp01((barLen - inBar) / 0.4f);
                 float pad = 0f;
@@ -193,7 +193,7 @@ namespace CodeBot.EditorTools
                 float bass = Sine(t, ch[0] * 0.25f) * 0.35f * (0.6f + 0.4f * Mathf.Exp(-(inBar % beat) * 2f));
                 // arpegiu (optimi)
                 float eighth = beat / 2f;
-                int step = Mathf.FloorToInt(inBar / eighth);
+                int step = Mathf.Max(0, Mathf.FloorToInt(inBar / eighth));
                 float et = inBar - step * eighth;
                 float af = ch[step % 3] * 2f;
                 float arp = (bar % 4 >= 1) ? Sine(t, af) * 0.12f * Mathf.Exp(-et * 6f) : 0f;

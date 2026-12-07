@@ -238,7 +238,7 @@ namespace CodeBot.EditorTools
             var visual = Empty("Visual", root.transform, new Vector3(0, 0.45f, 0));
             MeshPart("Crystal", "Crystal", visual, Vector3.zero, Vector3.one, "Energy_Crystal");
             MeshPart("Halo", "RingThin", visual, Vector3.zero, new Vector3(0.65f, 0.65f, 0.65f), "Glow_Cyan", new Vector3(20, 0, 0));
-            PointLight(visual, Vector3.zero, new Color(0.3f, 0.9f, 1f), 1.6f, 1.2f);
+            PointLight(visual, Vector3.zero, new Color(0.3f, 0.9f, 1f), 1.4f, 0.7f);
             SetRef(ev, "visual", visual);
             SavePrefab(root, "Energy");
         }

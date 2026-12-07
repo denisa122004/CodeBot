@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level11
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 11
+  zone: 2
+  title: Sincronizare
+  objective: "Activeaz\u0103 consola de la cap\u0103tul coridorului \u0219i \xEEntoarce-te la destina\u021Bie (cel mult 18 blocuri)."
+  introduction: "Laserele din coridoare au acela\u0219i ritm. Dac\u0103 g\u0103se\u0219ti un grup de comenzi care dureaz\u0103 exact c\xE2t un ciclu al laserelor, \xEEl po\u021Bi repeta \xEEn siguran\u021B\u0103. Propulsia pentru salt este oprit\u0103 \u0219i aici."
+  hint: "Ciclul laserelor are 4 pa\u0219i. C\xE2te celule po\u021Bi avansa \xEEntr-un ciclu f\u0103r\u0103 s\u0103 fii lovit?"
+  map:
+  - '#################'
+  - '#S..L..L..L..L.1#'
+  - '##############.##'
+  - '#G.e.A..M..M..e##'
+  - '#################'
+  startDirection: 1
+  allowedCommands: 119
+  newCommands: 0
+  blockLimit: 18
+  lasers:
+  - key: L
+    period: 4
+    onSteps: 1
+    offset: 3
+  - key: M
+    period: 4
+    onSteps: 1
+    offset: 1

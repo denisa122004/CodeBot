@@ -36,27 +36,41 @@ namespace CodeBot.Gameplay
         /// <summary>Blocarea intrărilor (ex. când un panou modal este deschis).</summary>
         public bool InputLocked { get; set; }
 
-        private void Awake()
+        private bool _initialized;
+        private float _defaultYaw;
+
+        private void Awake() => Init();
+
+        /// <summary>
+        /// Inițializare sigură indiferent de ordinea Awake: LevelController poate apela Frame/SetBackground
+        /// înaintea Awake-ului acestei componente.
+        /// </summary>
+        private void Init()
         {
+            if (_initialized) return;
+            _initialized = true;
             _cam = GetComponent<Camera>();
             _cam.orthographic = true;
+            _defaultYaw = yaw;
             _targetYaw = yaw;
         }
 
         public void SetBackground(Color c)
         {
-            if (_cam == null) _cam = GetComponent<Camera>();
+            Init();
             _cam.backgroundColor = c;
         }
 
         public void SetInsets(float left, float right, float bottom, float top)
         {
+            Init();
             Insets = new Vector4(Mathf.Clamp01(left), Mathf.Clamp01(right), Mathf.Clamp01(bottom), Mathf.Clamp01(top));
             Recalculate();
         }
 
         public void Frame(Bounds b, bool instant)
         {
+            Init();
             _bounds = b;
             _hasBounds = true;
             Recalculate();
@@ -163,7 +177,7 @@ namespace CodeBot.Gameplay
         public void ResetView()
         {
             _zoom = 1f;
-            _targetYaw = 35f;
+            _targetYaw = _defaultYaw;
             Recalculate();
         }
     }

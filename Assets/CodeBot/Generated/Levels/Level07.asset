@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level07
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 7
+  zone: 1
+  title: Livada de energie
+  objective: "Colecteaz\u0103 cele 4 celule de energie din livad\u0103 \u0219i ajunge la destina\u021Bie."
+  introduction: "Teleportoarele (platformele violet) mut\u0103 instantaneu robotul pe teleportorul pereche c\xE2nd robotul ajunge pe ele cu \u201E\xCEnainte\u201D sau \u201ESalt\u201D. Direc\u021Bia robotului r\u0103m\xE2ne aceea\u0219i. Copacii blocheaz\u0103 \u0219i mersul, \u0219i saltul."
+  hint: "Alege ordinea \xEEn care colectezi celulele. Teleportorul scurteaz\u0103 mult drumul spre partea de jos a livezii."
+  map:
+  - ~~~~~~~~~~~~~~~
+  - ~S..#~~e.o..T~~
+  - ~.#.#~~~~~#.~~~
+  - ~e#.o..e~~~.~~~
+  - ~~~~~~~~~~~.~~~
+  - ~~~~~~~~~~~~~~~
+  - ~T..~.e#..~..G~
+  - ~~~~~~~~~~~~~~~
+  startDirection: 2
+  allowedCommands: 31
+  newCommands: 0
+  blockLimit: 0
+  lasers: []

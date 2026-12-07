@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c792616a9c114b968a4263cb026d211, type: 3}
+  m_Name: Theme_Lab
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.ZoneTheme
+  zone: 0
+  floorMaterial: {fileID: 2100000, guid: b1e3e6f11f5a04152807f24604140f66, type: 2}
+  floorAltMaterial: {fileID: 2100000, guid: a9aa78242a9254e57bbe445f7381986d, type: 2}
+  wallMaterial: {fileID: 2100000, guid: a398c930f6b124ee89fb36182eed20af, type: 2}
+  obstacleMaterial: {fileID: 0}
+  wallPrefab: {fileID: 727338397047623816, guid: e48581685dfcd4f69b681bfd80a26c73, type: 3}
+  obstaclePrefab: {fileID: 2286724429025946452, guid: 7bc93262b587d4dc78165d21ebd252e0, type: 3}
+  decorPrefabs:
+  - {fileID: 4197509187929729953, guid: d03ef1e3003b347998053b2a47884a62, type: 3}
+  - {fileID: 4017325278419323352, guid: 0039e273d3fa94647914baf8007bb073, type: 3}
+  - {fileID: 736127299661899381, guid: 31b45a73d49094b1d95fd4e92516cded, type: 3}
+  - {fileID: 2286724429025946452, guid: 7bc93262b587d4dc78165d21ebd252e0, type: 3}
+  groundDetailPrefabs: []
+  groundDetailChance: 0
+  backdropPrefab: {fileID: 4364049874351951328, guid: 1c60b7c217b7d421aa550bc7f230ec3d, type: 3}
+  waterBelow: 0
+  waterMaterial: {fileID: 0}
+  abyssMaterial: {fileID: 0}
+  skybox: {fileID: 2100000, guid: ee167ef996de1431ab6f34bbc5a81310, type: 2}
+  sunColor: {r: 1, g: 0.97, b: 0.92, a: 1}
+  sunIntensity: 1.25
+  sunEuler: {x: 55, y: -30, z: 0}
+  ambientSky: {r: 0.55, g: 0.62, b: 0.72, a: 1}
+  ambientEquator: {r: 0.42, g: 0.46, b: 0.52, a: 1}
+  ambientGround: {r: 0.2, g: 0.22, b: 0.26, a: 1}
+  fog: 0
+  fogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  fogStart: 25
+  fogEnd: 60
+  cameraBackground: {r: 0.12, g: 0.15, b: 0.2, a: 1}

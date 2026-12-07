@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level12
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 12
+  zone: 2
+  title: "Repornirea sta\u021Biei"
+  objective: "Colecteaz\u0103 cele 3 nuclee de energie, folose\u0219te podul \u0219i teleportorul \u0219i reporne\u0219te sta\u021Bia (cel mult 23 de blocuri)."
+  introduction: "Ultima provocare: toate mecanismele sta\u021Biei \xEEntr-un singur program. Planific\u0103 pe buc\u0103\u021Bi: coridorul cu lasere, podul, teleportorul, poarta \u0219i laserul de la final."
+  hint: "\u201ERepet\u0103\u201D poate scurta orice secven\u021B\u0103 de comenzi identice, nu doar mersul \xEEnainte."
+  map:
+  - ________________
+  - _S..L..L..Le1___
+  - ___________X____
+  - ___________X____
+  - _____T.o.e..____
+  - ________________
+  - ________________
+  - _G.Me.B...T_____
+  - ________2_______
+  - ________________
+  startDirection: 1
+  allowedCommands: 127
+  newCommands: 0
+  blockLimit: 23
+  lasers:
+  - key: L
+    period: 4
+    onSteps: 1
+    offset: 3
+  - key: M
+    period: 3
+    onSteps: 1
+    offset: 0

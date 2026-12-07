@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c792616a9c114b968a4263cb026d211, type: 3}
+  m_Name: Theme_Plant
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.ZoneTheme
+  zone: 2
+  floorMaterial: {fileID: 2100000, guid: 05d02a261210b4756b2e687c0dcce218, type: 2}
+  floorAltMaterial: {fileID: 2100000, guid: 365c5f086200d476da4b197b241af3a3, type: 2}
+  wallMaterial: {fileID: 2100000, guid: 82489caf3e0244df3a2c6a4fcf4f6739, type: 2}
+  obstacleMaterial: {fileID: 0}
+  wallPrefab: {fileID: 4959384548886043607, guid: 10526a93fe1864f6cb0fb8245bc5b09a, type: 3}
+  obstaclePrefab: {fileID: 2026618206157124170, guid: be5c537aaa45a4793b97d7b41cbb045c, type: 3}
+  decorPrefabs:
+  - {fileID: 369193523173276319, guid: dcb757e8df6d146f79e7c624e8a74871, type: 3}
+  - {fileID: 8920290267588990792, guid: 2fd8442bbf2e4496b8494a26b3b3895d, type: 3}
+  - {fileID: 3947183416597397127, guid: 5235940d1331e4def82d1a9b81d8b0de, type: 3}
+  - {fileID: 369193523173276319, guid: dcb757e8df6d146f79e7c624e8a74871, type: 3}
+  groundDetailPrefabs: []
+  groundDetailChance: 0
+  backdropPrefab: {fileID: 6816411938140619938, guid: 584418a0c964641cd9cd5b26dc396e36, type: 3}
+  waterBelow: 0
+  waterMaterial: {fileID: 0}
+  abyssMaterial: {fileID: 2100000, guid: 128306f3592634e478432d6e3215d393, type: 2}
+  skybox: {fileID: 2100000, guid: 47c76a5b2bd834a9d830f1909d82cfa8, type: 2}
+  sunColor: {r: 0.85, g: 0.8, b: 1, a: 1}
+  sunIntensity: 1
+  sunEuler: {x: 60, y: 20, z: 0}
+  ambientSky: {r: 0.4, g: 0.38, b: 0.6, a: 1}
+  ambientEquator: {r: 0.3, g: 0.3, b: 0.42, a: 1}
+  ambientGround: {r: 0.08, g: 0.08, b: 0.12, a: 1}
+  fog: 1
+  fogColor: {r: 0.12, g: 0.1, b: 0.2, a: 1}
+  fogStart: 40
+  fogEnd: 85
+  cameraBackground: {r: 0.06, g: 0.05, b: 0.1, a: 1}

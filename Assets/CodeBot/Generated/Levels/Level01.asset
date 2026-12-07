@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level01
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 1
+  zone: 0
+  title: "Primii pa\u0219i"
+  objective: "Du robotul pe platforma de destina\u021Bie."
+  introduction: "Bine ai venit \xEEn sta\u021Bia de cercetare! Robotul CodeBot nu se conduce direct \u2013 \xEEl programezi. Apas\u0103 \u201E\xCEnainte\u201D de c\xE2te ori este nevoie, apoi \u201EExecut\u0103\u201D. Robotul urmeaz\u0103 comenzile \xEEn ordine. Dac\u0103 gre\u0219e\u0219te, corectezi programul \u0219i \xEEncerci din nou."
+  hint: "Num\u0103r\u0103 celulele dintre robot \u0219i destina\u021Bie."
+  map:
+  - '#######'
+  - '#S...G#'
+  - '#######'
+  startDirection: 1
+  allowedCommands: 1
+  newCommands: 1
+  blockLimit: 0
+  lasers: []

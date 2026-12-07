@@ -88,7 +88,7 @@ namespace CodeBot.Tests
         public void GeneratedAssetMatchesJson(int number)
         {
             var e = Entry(number);
-            var asset = AssetDatabase.LoadAssetAtPath<LevelData>($"Assets/CodeBot/Levels/Level{number:00}.asset");
+            var asset = AssetDatabase.LoadAssetAtPath<LevelData>($"Assets/CodeBot/Generated/Levels/Level{number:00}.asset");
             if (asset == null)
             {
                 Assert.Inconclusive("Asset-urile nu au fost încă generate (CodeBot ▸ Generează tot).");

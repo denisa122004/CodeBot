@@ -225,7 +225,7 @@ namespace CodeBot.UI
             {
                 completeBody.text =
                     "Toate cele 12 sisteme sunt online. Reactorul principal a pornit, iar stația de cercetare funcționează din nou!\n\n" +
-                    $"Ultimul program: {info.BlocksUsed} blocuri, {info.StepsExecuted} pași, {info.Attempts} încercări.\n\n" +
+                    $"Ultimul program: {info.BlocksUsed} blocuri, {info.StepsExecuted} pași (încercări: {info.Attempts}).\n\n" +
                     "Mulțumim că ai jucat CodeBot. Poți reveni oricând la niveluri ca să găsești programe mai scurte.";
                 completePanel.Show();
                 return;

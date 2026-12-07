@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level09
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 9
+  zone: 2
+  title: Lasere
+  objective: "Colecteaz\u0103 celulele din ni\u0219e \u0219i treci printre lasere p\xE2n\u0103 la destina\u021Bie."
+  introduction: "Comand\u0103 nou\u0103: \u201EA\u0219teapt\u0103\u201D \u2013 robotul st\u0103 pe loc un pas. Laserele au un ritm fix \u0219i \xEE\u0219i schimb\u0103 starea dup\u0103 fiecare pas. Portocaliu \xEEnseamn\u0103 \u201Ese aprinde dup\u0103 pasul urm\u0103tor\u201D. Robotul nu are voie s\u0103 intre \xEEntr-un laser aprins \u0219i nici s\u0103 r\u0103m\xE2n\u0103 pe o celul\u0103 unde laserul se aprinde. Bara \u201ERitm lasere\u201D arat\u0103 starea laserelor la pa\u0219ii urm\u0103tori. \xCEn central\u0103, propulsia pentru salt este oprit\u0103."
+  hint: "Num\u0103r\u0103 pa\u0219ii: bara de ritm \xEE\u021Bi arat\u0103 la ce pas laserul este stins."
+  map:
+  - '#############'
+  - '#S..L..M.L.G#'
+  - '##.###.######'
+  - '##e###e######'
+  - '#############'
+  startDirection: 1
+  allowedCommands: 39
+  newCommands: 32
+  blockLimit: 0
+  lasers:
+  - key: L
+    period: 4
+    onSteps: 2
+    offset: 0
+  - key: M
+    period: 3
+    onSteps: 1
+    offset: 1

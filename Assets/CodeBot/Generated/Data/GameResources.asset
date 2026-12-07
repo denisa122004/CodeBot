@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d5afa17c27e437da42a5efeb00c756, type: 3}
+  m_Name: GameResources
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.GameResources
+  catalog: {fileID: 11400000, guid: 92acbbca934d4476798b1e689bb45d10, type: 2}
+  zoneThemes:
+  - {fileID: 11400000, guid: 677206e2628b946be8d837e97e1f78b0, type: 2}
+  - {fileID: 11400000, guid: 290769bbcb09e481eaf79d67ce4f1d58, type: 2}
+  - {fileID: 11400000, guid: 6242cf655d0a6469c98a3b521ffaf38c, type: 2}
+  sounds: {fileID: 11400000, guid: 7cbab17c32239480884e4559fd369ebf, type: 2}
+  robotPrefab: {fileID: 4304003056183781971, guid: 5cd741af103974aa6954005005b7607d, type: 3}
+  floorPrefab: {fileID: 4746401303362888648, guid: 06f93033edd7548c1b613d8d19a9fdd9, type: 3}
+  goalPrefab: {fileID: 1942304319120706476, guid: 5c872a7d1fb574435b949e0570da55c7, type: 3}
+  energyPrefab: {fileID: 5848063753602230822, guid: cbc6316aa37e64ccbb045c2f5671d938, type: 3}
+  consolePrefab: {fileID: 1496597410612898002, guid: 535fa7289cc84453ca8f42d4f5307c65, type: 3}
+  gatePrefab: {fileID: 2196489250254038225, guid: c5c16ae472623453fb57b2aa09cbface, type: 3}
+  bridgePrefab: {fileID: 6047694375732284437, guid: bc12bbcdcfbb94d57aa7fcdf1613a7ea, type: 3}
+  laserPrefab: {fileID: 7680103994409338711, guid: bd93ed6e64c384726bc036d78880ced9, type: 3}
+  teleporterPrefab: {fileID: 8012932853719088294, guid: 9c79e7cfb923b47ab8a98ea251d8fe8b, type: 3}
+  waterPrefab: {fileID: 652504887429249017, guid: 3ad22813feac34842921db46e601d69c, type: 3}
+  collectFx: {fileID: 408573664004225849, guid: abaeac5a374cb48b89813fdcc30b0b1e, type: 3}
+  activateFx: {fileID: 944620021258996228, guid: cdf5e5632a3a84ed88a6bb8b12d0e36e, type: 3}
+  successFx: {fileID: 172823683876579502, guid: 1605002184766482295f403a72f60030, type: 3}
+  teleportFx: {fileID: 2794444107754910274, guid: 3f3deca1fa4ce4f21b5847003683d1b8, type: 3}
+  splashFx: {fileID: 106795175364832074, guid: 5aaeeef928e984aea9155cb9fd261953, type: 3}
+  sparksFx: {fileID: 8664013341621824690, guid: 44fcb59782ac548b691771d7c41bb968, type: 3}
+  groupMaterials:
+  - {fileID: 2100000, guid: 3fa32666b3df144c0a11f75359a0b7de, type: 2}
+  - {fileID: 2100000, guid: e940c0c74c4f647ec83d367e2ef994f8, type: 2}
+  - {fileID: 2100000, guid: 50fff2c5e71b04773a717e54457b9797, type: 2}
+  groupColors:
+  - {r: 1, g: 0.55, b: 0.1, a: 1}
+  - {r: 0.15, g: 0.8, b: 1, a: 1}
+  - {r: 0.75, g: 0.4, b: 1, a: 1}

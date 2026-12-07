@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level04
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 4
+  zone: 0
+  title: Poarta laboratorului
+  objective: "Deschide poarta cu consola, colecteaz\u0103 celula \u0219i ajunge la destina\u021Bie."
+  introduction: "Comand\u0103 nou\u0103: \u201EInterac\u021Biune\u201D. Robotul activeaz\u0103 consola aflat\u0103 exact \xEEn fa\u021Ba lui. Consola cu num\u0103rul 1 comut\u0103 toate mecanismele din grupul 1 \u2013 aici, poarta portocalie. Por\u021Bile \xEEnchise blocheaz\u0103 robotul."
+  hint: "Robotul trebuie s\u0103 stea l\xE2ng\u0103 consol\u0103 \u0219i s\u0103 priveasc\u0103 spre ea."
+  map:
+  - '###########'
+  - '#S...#....#'
+  - '###.##.##.#'
+  - '#e....A...G'
+  - '####1######'
+  startDirection: 1
+  allowedCommands: 23
+  newCommands: 16
+  blockLimit: 0
+  lasers: []

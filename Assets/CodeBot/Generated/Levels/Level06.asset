@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level06
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 6
+  zone: 1
+  title: Podurile
+  objective: "Extinde podul cu ajutorul consolei \u0219i ajunge la destina\u021Bie."
+  introduction: "Podurile se extind sau se retrag c\xE2nd activezi consola grupului lor. Aten\u021Bie: aceea\u0219i consol\u0103 poate extinde un pod \u0219i \xEEl poate retrage pe altul! Un pod retras \xEEnseamn\u0103 ap\u0103 \u2013 robotul cade."
+  hint: "Ce se \xEEnt\xE2mpl\u0103 cu podul pe care tocmai l-ai traversat dup\u0103 ce folose\u0219ti consola?"
+  map:
+  - ~~~~~~~~~~~~~
+  - ~S..xx..e..~~
+  - ~~~~~~~1~~.~~
+  - ~~~~~~~~~~.~~
+  - ~G..XX.....~~
+  - ~~~~~~~~~~~~~
+  startDirection: 1
+  allowedCommands: 31
+  newCommands: 0
+  blockLimit: 0
+  lasers: []

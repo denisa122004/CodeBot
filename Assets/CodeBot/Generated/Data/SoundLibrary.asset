@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7618931f2dee4c59ae224139a47d917, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Audio.SoundLibrary
+  music: {fileID: 8300000, guid: 6237949731c8d4af092bffebc760e238, type: 3}
+  effects:
+  - id: 0
+    clip: {fileID: 8300000, guid: 486d4384f247a424a827c1c375828f91, type: 3}
+    volume: 0.5
+  - id: 1
+    clip: {fileID: 8300000, guid: 82912ad2732024720be45ad2452b82d3, type: 3}
+    volume: 0.6
+  - id: 2
+    clip: {fileID: 8300000, guid: c672a1151fd074c5d891c18bef0510c9, type: 3}
+    volume: 0.6
+  - id: 3
+    clip: {fileID: 8300000, guid: c44fa745871864410a99ddb4f06dd1ab, type: 3}
+    volume: 0.5
+  - id: 4
+    clip: {fileID: 8300000, guid: 7eb8ceb7b851f4dd0a93dc005e509486, type: 3}
+    volume: 0.45
+  - id: 5
+    clip: {fileID: 8300000, guid: 1bc34d6ca25bf42d3aed8964ceae22f2, type: 3}
+    volume: 0.4
+  - id: 6
+    clip: {fileID: 8300000, guid: 3b456b2e252ad4da8a63b29150db376e, type: 3}
+    volume: 0.6
+  - id: 7
+    clip: {fileID: 8300000, guid: f3bd2de958c4b4946bd3f61c59eef179, type: 3}
+    volume: 0.6
+  - id: 8
+    clip: {fileID: 8300000, guid: 909fafd9b576944d39e78661399b79b5, type: 3}
+    volume: 0.7
+  - id: 9
+    clip: {fileID: 8300000, guid: a44437f37f897411c8b64e62572f8b4b, type: 3}
+    volume: 0.5
+  - id: 10
+    clip: {fileID: 8300000, guid: b636edb745e984f539bdaefbec791567, type: 3}
+    volume: 0.6
+  - id: 11
+    clip: {fileID: 8300000, guid: 5a984ce3b98434092b048fdb5512ed34, type: 3}
+    volume: 0.55
+  - id: 12
+    clip: {fileID: 8300000, guid: 26fd7db4c2df24eaa81655f99b9b61c1, type: 3}
+    volume: 0.6
+  - id: 13
+    clip: {fileID: 8300000, guid: 19649d732dd554d2d8d63d65756e27ce, type: 3}
+    volume: 0.7
+  - id: 14
+    clip: {fileID: 8300000, guid: 1b200ce30a44c49b893c842c824b06c8, type: 3}
+    volume: 0.6
+  - id: 15
+    clip: {fileID: 8300000, guid: fd914237bd7c44efd83a427f53b6d2e2, type: 3}
+    volume: 0.6
+  - id: 16
+    clip: {fileID: 8300000, guid: 19eecdaafaf764900b9ed62ee94b3a9d, type: 3}
+    volume: 0.7
+  - id: 17
+    clip: {fileID: 8300000, guid: f96589efb05f149c5af7409c2b8db8b2, type: 3}
+    volume: 0.4
+  - id: 18
+    clip: {fileID: 8300000, guid: 4ba025224ccc14a2aa4bf0b2ec96e30a, type: 3}
+    volume: 0.5
+  - id: 19
+    clip: {fileID: 8300000, guid: 98c58c4761a804e85964cfbd4b539c58, type: 3}
+    volume: 0.8

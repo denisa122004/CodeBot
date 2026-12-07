@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level02
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 2
+  zone: 0
+  title: "Col\u021Buri"
+  objective: "Ajunge la destina\u021Bie pe coridorul cu cotituri."
+  introduction: "Comenzi noi: \u201ESt\xE2nga\u201D \u0219i \u201EDreapta\u201D rotesc robotul pe loc cu 90\xB0, f\u0103r\u0103 s\u0103-l mute. Rotirea este relativ\u0103 la direc\u021Bia robotului \u2013 uit\u0103-te \xEEncotro privesc ochii lui \u0219i s\u0103geata de sub el."
+  hint: "Dup\u0103 fiecare rotire, robotul are nevoie de \u201E\xCEnainte\u201D ca s\u0103 se deplaseze."
+  map:
+  - '#########'
+  - '#S..#####'
+  - '###.#####'
+  - '###...###'
+  - '#####.###'
+  - '#####..G#'
+  - '#########'
+  startDirection: 1
+  allowedCommands: 7
+  newCommands: 6
+  blockLimit: 0
+  lasers: []

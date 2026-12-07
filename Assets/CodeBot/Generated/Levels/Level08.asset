@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level08
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 8
+  zone: 1
+  title: Ecluza
+  objective: "Colecteaz\u0103 ambele celule \u0219i deschide drumul spre destina\u021Bie."
+  introduction: "Dou\u0103 console, dou\u0103 grupuri. Consola 1 deschide poarta A, dar retrage podul de l\xE2ng\u0103 start. Consola 2 extinde podul spre insula de jos, dar \xEEnchide poarta b. Ordinea activ\u0103rilor conteaz\u0103, iar o consol\u0103 poate fi folosit\u0103 de mai multe ori."
+  hint: "O consol\u0103 se poate activa din orice celul\u0103 vecin\u0103, dac\u0103 robotul prive\u0219te spre ea."
+  map:
+  - ~~~~~~~~~~~~~~~~~
+  - ~e.o.Sxx...A.b.G~
+  - ~~~~~~~~Y12~~~~~~
+  - ~~~~~~~~Y~~~~~~~~
+  - ~~~~~~~~e~~~~~~~~
+  - ~~~~~~~~~~~~~~~~~
+  startDirection: 3
+  allowedCommands: 31
+  newCommands: 0
+  blockLimit: 0
+  lasers: []

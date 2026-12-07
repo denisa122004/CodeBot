@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927abebc648b84a0da69277854d1748e, type: 3}
+  m_Name: Level05
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelData
+  number: 5
+  zone: 1
+  title: Saltul
+  objective: "Traverseaz\u0103 insulele gr\u0103dinii \u0219i colecteaz\u0103 celula de energie."
+  introduction: "Comand\u0103 nou\u0103: \u201ESalt\u201D. Robotul sare peste celula din fa\u021B\u0103 \u0219i aterizeaz\u0103 dou\u0103 celule mai departe. Po\u021Bi s\u0103ri peste ap\u0103 \xEEngust\u0103 \u0219i peste pietre, dar nu peste copaci sau ziduri. Canalele late de dou\u0103 celule nu pot fi s\u0103rite."
+  hint: "\xCEnainte de salt, verific\u0103 ce se afl\u0103 la dou\u0103 celule \xEEn fa\u021Ba robotului: dac\u0103 acolo este ap\u0103, robotul cade."
+  map:
+  - ~~~~~~~~~~~~
+  - ~S.~.e~..o.~
+  - ~~~~~~~~~~.~
+  - ~~~~~~~~~~.~
+  - ~~G.~.o....~
+  - ~~~~~~~~~~~~
+  startDirection: 1
+  allowedCommands: 15
+  newCommands: 8
+  blockLimit: 0
+  lasers: []

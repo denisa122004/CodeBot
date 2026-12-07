@@ -213,7 +213,7 @@
    "zone": 2,
    "title": "Bucla",
    "objective": "Coboară scara de platforme folosind cel mult 6 blocuri.",
-   "introduction": "Comandă nouă: „Repetă”. Pune blocul „Repetă”, apoi comenzile care se repetă, apoi „Sfârșit repetare”. Alege numărul de repetări (2–5) cu butoanele − și +. Un grup „Repetă” se numără ca un singur bloc, la care se adaugă comenzile din interior. Nu poți pune un „Repetă” în alt „Repetă”.",
+   "introduction": "Comandă nouă: „Repetă”. Pune blocul „Repetă”, apoi comenzile care se repetă, apoi „Sfârșit repetare”. Alege numărul de repetări (2–5) cu butoanele – și +. Un grup „Repetă” se numără ca un singur bloc, la care se adaugă comenzile din interior. Nu poți pune un „Repetă” în alt „Repetă”.",
    "hint": "Găsește mișcarea care te duce de pe o treaptă pe următoarea.",
    "dir": "E",
    "commands": "FLRJIWP",
@@ -299,7 +299,7 @@
     "_____T.o.e..____",
     "________________",
     "________________",
-    "_G.M..B...T_____",
+    "_G.Me.B...T_____",
     "________2_______",
     "________________"
    ],

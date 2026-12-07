@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 395f7ff44326645d5a10f30a9d3a7fe9, type: 3}
+  m_Name: LevelCatalog
+  m_EditorClassIdentifier: CodeBot.Runtime::CodeBot.Data.LevelCatalog
+  levels:
+  - {fileID: 11400000, guid: 32ed2a7201c584446a80505e13e471c5, type: 2}
+  - {fileID: 11400000, guid: db2cbe64a14ed478586c1b3675b86838, type: 2}
+  - {fileID: 11400000, guid: a5a75c621752144f9b48ba7b948e39cc, type: 2}
+  - {fileID: 11400000, guid: 45426802cf57648f09b2793bdcd3d5e8, type: 2}
+  - {fileID: 11400000, guid: 966850466b9e64cb2bdee88689724c09, type: 2}
+  - {fileID: 11400000, guid: 23ed4100048be4fffb000b2e6ba0327d, type: 2}
+  - {fileID: 11400000, guid: 23c27ef50897b4660945f91a45005a7c, type: 2}
+  - {fileID: 11400000, guid: 37a1bcd6ea7a142a8a8cc5c0c309c413, type: 2}
+  - {fileID: 11400000, guid: 833d380736f6343a8ac9c2d82111c145, type: 2}
+  - {fileID: 11400000, guid: b90982d67978e4b08948ca46350b5aba, type: 2}
+  - {fileID: 11400000, guid: 691006c53184642538063759b9a27852, type: 2}
+  - {fileID: 11400000, guid: 49d201b16022a4b8bb376ff864ef7e16, type: 2}
