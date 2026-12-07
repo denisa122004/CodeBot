@@ -1,24 +1,35 @@
-# Normalizare finaluri de linie pentru text
+# Git detectează automat text vs. binar; finaluri de linie normalizate pentru text.
 * text=auto
 
-# Fișiere Unity YAML (scene, prefab-uri etc.) — text, cu merge YAML
-*.unity    text eol=lf
-*.prefab   text eol=lf
-*.asset    text eol=lf
-*.meta     text eol=lf
-*.mat      text eol=lf
-*.anim     text eol=lf
+# Fișiere Unity care sunt mereu YAML text (Asset Serialization = Force Text).
+# NU declarăm *.asset ca text: unele (LightingData, TerrainData, NavMesh) sunt binare,
+# iar text=auto le tratează corect.
+*.unity      text eol=lf
+*.prefab     text eol=lf
+*.meta       text eol=lf
+*.mat        text eol=lf
+*.anim       text eol=lf
 *.controller text eol=lf
-*.cs       text diff=csharp
+*.overrideController text eol=lf
+*.physicMaterial text eol=lf
+*.inputactions text eol=lf
+*.cs         text eol=lf diff=csharp
+*.asmdef     text eol=lf
+*.md         text eol=lf
 
-# Binare
+# Binare explicite
 *.png  binary
 *.jpg  binary
 *.jpeg binary
+*.tga  binary
 *.psd  binary
+*.exr  binary
 *.fbx  binary
 *.wav  binary
 *.mp3  binary
 *.ogg  binary
 *.ttf  binary
 *.otf  binary
+*.zip  binary
+*.pdf  binary
+*.docx binary
