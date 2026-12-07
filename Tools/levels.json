@@ -1,0 +1,309 @@
+{
+ "levels": [
+  {
+   "number": 1,
+   "zone": 0,
+   "title": "Primii pași",
+   "objective": "Du robotul pe platforma de destinație.",
+   "introduction": "Bine ai venit în stația de cercetare! Robotul CodeBot nu se conduce direct – îl programezi. Apasă „Înainte” de câte ori este nevoie, apoi „Execută”. Robotul urmează comenzile în ordine. Dacă greșește, corectezi programul și încerci din nou.",
+   "hint": "Numără celulele dintre robot și destinație.",
+   "dir": "E",
+   "commands": "F",
+   "newCommands": "F",
+   "limit": 0,
+   "lasers": [],
+   "map": [
+    "#######",
+    "#S...G#",
+    "#######"
+   ],
+   "solution": "F F F F"
+  },
+  {
+   "number": 2,
+   "zone": 0,
+   "title": "Colțuri",
+   "objective": "Ajunge la destinație pe coridorul cu cotituri.",
+   "introduction": "Comenzi noi: „Stânga” și „Dreapta” rotesc robotul pe loc cu 90°, fără să-l mute. Rotirea este relativă la direcția robotului – uită-te încotro privesc ochii lui și săgeata de sub el.",
+   "hint": "După fiecare rotire, robotul are nevoie de „Înainte” ca să se deplaseze.",
+   "dir": "E",
+   "commands": "FLR",
+   "newCommands": "LR",
+   "limit": 0,
+   "lasers": [],
+   "map": [
+    "#########",
+    "#S..#####",
+    "###.#####",
+    "###...###",
+    "#####.###",
+    "#####..G#",
+    "#########"
+   ],
+   "solution": "F F R F F L F F R F F L F F"
+  },
+  {
+   "number": 3,
+   "zone": 0,
+   "title": "Celule de energie",
+   "objective": "Colectează toate cele 3 celule de energie, apoi mergi la destinație.",
+   "introduction": "Destinația se activează doar după ce robotul a colectat toate celulele de energie. O celulă se colectează când robotul se oprește pe ea. Dacă ajunge la destinație prea devreme, robotul trece mai departe fără să câștige.",
+   "hint": "Planifică un traseu care trece prin toate celulele înainte de destinație. O întoarcere completă înseamnă două rotiri.",
+   "dir": "N",
+   "commands": "FLR",
+   "newCommands": "",
+   "limit": 0,
+   "lasers": [],
+   "map": [
+    "#########",
+    "#e..#..e#",
+    "#.#...#.#",
+    "#S..#e.G#",
+    "#########"
+   ],
+   "solution": "F F R F F R F L F F R F L F F L F F R R F F"
+  },
+  {
+   "number": 4,
+   "zone": 0,
+   "title": "Poarta laboratorului",
+   "objective": "Deschide poarta cu consola, colectează celula și ajunge la destinație.",
+   "introduction": "Comandă nouă: „Interacțiune”. Robotul activează consola aflată exact în fața lui. Consola cu numărul 1 comută toate mecanismele din grupul 1 – aici, poarta portocalie. Porțile închise blochează robotul.",
+   "hint": "Robotul trebuie să stea lângă consolă și să privească spre ea.",
+   "dir": "E",
+   "commands": "FLRI",
+   "newCommands": "I",
+   "limit": 0,
+   "lasers": [],
+   "map": [
+    "###########",
+    "#S...#....#",
+    "###.##.##.#",
+    "#e....A...G",
+    "####1######"
+   ],
+   "solution": "F F R F F R F F R R F F F R I L F F F F F F"
+  },
+  {
+   "number": 5,
+   "zone": 1,
+   "title": "Saltul",
+   "objective": "Traversează insulele grădinii și colectează celula de energie.",
+   "introduction": "Comandă nouă: „Salt”. Robotul sare peste celula din față și aterizează două celule mai departe. Poți sări peste apă îngustă și peste pietre, dar nu peste copaci sau ziduri. Canalele late de două celule nu pot fi sărite.",
+   "hint": "Înainte de salt, verifică ce se află la două celule în fața robotului: dacă acolo este apă, robotul cade.",
+   "dir": "E",
+   "commands": "FLRJ",
+   "newCommands": "J",
+   "limit": 0,
+   "lasers": [],
+   "map": [
+    "~~~~~~~~~~~~",
+    "~S.~.e~..o.~",
+    "~~~~~~~~~~.~",
+    "~~~~~~~~~~.~",
+    "~~G.~.o....~",
+    "~~~~~~~~~~~~"
+   ],
+   "solution": "F J F J F J R F F F R F F F J J F"
+  },
+  {
+   "number": 6,
+   "zone": 1,
+   "title": "Podurile",
+   "objective": "Extinde podul cu ajutorul consolei și ajunge la destinație.",
+   "introduction": "Podurile se extind sau se retrag când activezi consola grupului lor. Atenție: aceeași consolă poate extinde un pod și îl poate retrage pe altul! Un pod retras înseamnă apă – robotul cade.",
+   "hint": "Ce se întâmplă cu podul pe care tocmai l-ai traversat după ce folosești consola?",
+   "dir": "E",
+   "commands": "FLRJI",
+   "newCommands": "",
+   "limit": 0,
+   "lasers": [],
+   "map": [
+    "~~~~~~~~~~~~~",
+    "~S..xx..e..~~",
+    "~~~~~~~1~~.~~",
+    "~~~~~~~~~~.~~",
+    "~G..XX.....~~",
+    "~~~~~~~~~~~~~"
+   ],
+   "solution": "F F F F F F R I L F F F R F F F R F F F F F F F F F"
+  },
+  {
+   "number": 7,
+   "zone": 1,
+   "title": "Livada de energie",
+   "objective": "Colectează cele 4 celule de energie din livadă și ajunge la destinație.",
+   "introduction": "Teleportoarele (platformele violet) mută instantaneu robotul pe teleportorul pereche când robotul ajunge pe ele cu „Înainte” sau „Salt”. Direcția robotului rămâne aceeași. Copacii blochează și mersul, și saltul.",
+   "hint": "Alege ordinea în care colectezi celulele. Teleportorul scurtează mult drumul spre partea de jos a livezii.",
+   "dir": "S",
+   "commands": "FLRJI",
+   "newCommands": "",
+   "limit": 0,
+   "lasers": [],
+   "map": [
+    "~~~~~~~~~~~~~~~",
+    "~S..#~~e.o..T~~",
+    "~.#.#~~~~~#.~~~",
+    "~e#.o..e~~~.~~~",
+    "~~~~~~~~~~~.~~~",
+    "~~~~~~~~~~~~~~~",
+    "~T..~.e#..~..G~",
+    "~~~~~~~~~~~~~~~"
+   ],
+   "solution": "J L L J R J R J L J J L J R F J J J J F L L F J J F L F J J L J"
+  },
+  {
+   "number": 8,
+   "zone": 1,
+   "title": "Ecluza",
+   "objective": "Colectează ambele celule și deschide drumul spre destinație.",
+   "introduction": "Două console, două grupuri. Consola 1 deschide poarta A, dar retrage podul de lângă start. Consola 2 extinde podul spre insula de jos, dar închide poarta b. Ordinea activărilor contează, iar o consolă poate fi folosită de mai multe ori.",
+   "hint": "O consolă se poate activa din orice celulă vecină, dacă robotul privește spre ea.",
+   "dir": "W",
+   "commands": "FLRJI",
+   "newCommands": "",
+   "limit": 0,
+   "lasers": [],
+   "map": [
+    "~~~~~~~~~~~~~~~~~",
+    "~e.o.Sxx...A.b.G~",
+    "~~~~~~~~Y12~~~~~~",
+    "~~~~~~~~Y~~~~~~~~",
+    "~~~~~~~~e~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~"
+   ],
+   "solution": "F J F L L F J J J J R I R J L F L I R J L L F J R J R I L F J J"
+  },
+  {
+   "number": 9,
+   "zone": 2,
+   "title": "Lasere",
+   "objective": "Colectează celulele din nișe și treci printre lasere până la destinație.",
+   "introduction": "Comandă nouă: „Așteaptă” – robotul stă pe loc un pas. Laserele au un ritm fix și își schimbă starea după fiecare pas. Portocaliu înseamnă „se aprinde după pasul următor”. Robotul nu are voie să intre într-un laser aprins și nici să rămână pe o celulă unde laserul se aprinde. Bara „Ritm lasere” arată starea laserelor la pașii următori. În centrală, propulsia pentru salt este oprită.",
+   "hint": "Numără pașii: bara de ritm îți arată la ce pas laserul este stins.",
+   "dir": "E",
+   "commands": "FLRW",
+   "newCommands": "W",
+   "limit": 0,
+   "lasers": [
+    {
+     "key": "L",
+     "period": 4,
+     "onSteps": 2,
+     "offset": 0
+    },
+    {
+     "key": "M",
+     "period": 3,
+     "onSteps": 1,
+     "offset": 1
+    }
+   ],
+   "map": [
+    "#############",
+    "#S..L..M.L.G#",
+    "##.###.######",
+    "##e###e######",
+    "#############"
+   ],
+   "solution": "F R F F R R F F R F F F F R F F R R F F R F F W W W F F F"
+  },
+  {
+   "number": 10,
+   "zone": 2,
+   "title": "Bucla",
+   "objective": "Coboară scara de platforme folosind cel mult 6 blocuri.",
+   "introduction": "Comandă nouă: „Repetă”. Pune blocul „Repetă”, apoi comenzile care se repetă, apoi „Sfârșit repetare”. Alege numărul de repetări (2–5) cu butoanele − și +. Un grup „Repetă” se numără ca un singur bloc, la care se adaugă comenzile din interior. Nu poți pune un „Repetă” în alt „Repetă”.",
+   "hint": "Găsește mișcarea care te duce de pe o treaptă pe următoarea.",
+   "dir": "E",
+   "commands": "FLRJIWP",
+   "newCommands": "P",
+   "limit": 6,
+   "lasers": [],
+   "map": [
+    "_________",
+    "_S.______",
+    "__.._____",
+    "___e.____",
+    "____..___",
+    "_____e.__",
+    "______.G_",
+    "_________"
+   ],
+   "solution": "(F R F L)x5 F"
+  },
+  {
+   "number": 11,
+   "zone": 2,
+   "title": "Sincronizare",
+   "objective": "Activează consola de la capătul coridorului și întoarce-te la destinație (cel mult 18 blocuri).",
+   "introduction": "Laserele din coridoare au același ritm. Dacă găsești un grup de comenzi care durează exact cât un ciclu al laserelor, îl poți repeta în siguranță. Propulsia pentru salt este oprită și aici.",
+   "hint": "Ciclul laserelor are 4 pași. Câte celule poți avansa într-un ciclu fără să fii lovit?",
+   "dir": "E",
+   "commands": "FLRIWP",
+   "newCommands": "",
+   "limit": 18,
+   "lasers": [
+    {
+     "key": "L",
+     "period": 4,
+     "onSteps": 1,
+     "offset": 3
+    },
+    {
+     "key": "M",
+     "period": 4,
+     "onSteps": 1,
+     "offset": 1
+    }
+   ],
+   "map": [
+    "#################",
+    "#S..L..L..L..L.1#",
+    "##############.##",
+    "#G.e.A..M..M..e##",
+    "#################"
+   ],
+   "solution": "(F F F W)x4 F I R F F R (F F F W)x4 F"
+  },
+  {
+   "number": 12,
+   "zone": 2,
+   "title": "Repornirea stației",
+   "objective": "Colectează cele 3 nuclee de energie, folosește podul și teleportorul și repornește stația (cel mult 23 de blocuri).",
+   "introduction": "Ultima provocare: toate mecanismele stației într-un singur program. Planifică pe bucăți: coridorul cu lasere, podul, teleportorul, poarta și laserul de la final.",
+   "hint": "„Repetă” poate scurta orice secvență de comenzi identice, nu doar mersul înainte.",
+   "dir": "E",
+   "commands": "FLRJIWP",
+   "newCommands": "",
+   "limit": 23,
+   "lasers": [
+    {
+     "key": "L",
+     "period": 4,
+     "onSteps": 1,
+     "offset": 3
+    },
+    {
+     "key": "M",
+     "period": 3,
+     "onSteps": 1,
+     "offset": 0
+    }
+   ],
+   "map": [
+    "________________",
+    "_S..L..L..Le1___",
+    "___________X____",
+    "___________X____",
+    "_____T.o.e..____",
+    "________________",
+    "________________",
+    "_G.M..B...T_____",
+    "________2_______",
+    "________________"
+   ],
+   "solution": "(F)x3 J J F J I R F J R J F J F J L I R J J F J"
+  }
+ ]
+}
